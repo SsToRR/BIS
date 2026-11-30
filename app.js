@@ -728,3 +728,40 @@ async function init() {
   } catch { render(); }
 }
 init();
+    if (action === 'report-post' && confirm(tr('reportConfirm'))) {
+      await api(`posts/${button.dataset.id}/report`, { method: 'POST', body: JSON.stringify({ reason: '' }) });
+      toast(tr('reportSent'));
+    }
+    if (action === 'mark-notifications-read') {
+      await api('notifications/read-all', { method: 'POST' });
+      state.notificationUnread = 0;
+      state.notifications = state.notifications.map(item => ({ ...item, read_at: item.read_at || new Date().toISOString() }));
+      render();
+    }
+    if (action === 'open-notification') {
+      await api(`notifications/${button.dataset.id}/read`, { method: 'POST' });
+      const postId = Number(button.dataset.post);
+      const eventId = Number(button.dataset.event);
+      const actorId = Number(button.dataset.actor);
+      const notification = state.notifications.find(item => Number(item.notification_id) === Number(button.dataset.id));
+      if (notification && !notification.read_at) state.notificationUnread = Math.max(0, state.notificationUnread - 1);
+      if (postId) go('post', postId);
+      else if (eventId) go(notification?.event_kind === 'study' ? 'study' : 'events');
+      else if (actorId) go('profile', actorId);
+      else await refresh();
+    }
+    if (action === 'resolve-report') {
+      await api(`admin/reports/${button.dataset.id}/resolve`, { method: 'POST' });
+      await refresh();
+    }
+    if (action === 'admin-delete-post' && confirm(tr('deleteConfirm'))) {
+      await api(`admin/posts/${button.dataset.id}`, { method: 'DELETE' });
+      await refresh();
+    }
+    if (action === 'admin-delete-event' && confirm(tr('confirmCancelEvent'))) {
+      await api(`admin/events/${button.dataset.id}`, { method: 'DELETE' });
+      await refresh();
+    }
+    } else if (form.id === 'admin-user-search') {
+      state.adminSearch = String(values.get('q') || '').trim();
+      await refresh();

@@ -85,3 +85,25 @@ CREATE INDEX IF NOT EXISTS idx_bookmarks_user_created ON bookmarks(user_id, crea
 CREATE INDEX IF NOT EXISTS idx_follows_following ON follows(following_id);
 CREATE INDEX IF NOT EXISTS idx_events_kind_starts ON events(kind, starts_at);
 CREATE INDEX IF NOT EXISTS idx_event_rsvps_queue ON event_rsvps(event_id, rsvp_id);
+CREATE TABLE IF NOT EXISTS notifications (
+  notification_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  recipient_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  actor_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  kind TEXT NOT NULL CHECK(kind IN ('like','comment','follow','rsvp')),
+  post_id INTEGER REFERENCES posts(post_id) ON DELETE CASCADE,
+  event_id INTEGER REFERENCES events(event_id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL,
+  read_at TEXT
+);
+CREATE TABLE IF NOT EXISTS post_reports (
+  report_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL REFERENCES posts(post_id) ON DELETE CASCADE,
+  reporter_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  reason TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved')),
+  created_at TEXT NOT NULL,
+  resolved_at TEXT,
+  UNIQUE(reporter_id, post_id)
+);
+CREATE INDEX IF NOT EXISTS idx_notifications_recipient_created ON notifications(recipient_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_post_reports_status_created ON post_reports(status, created_at DESC);
