@@ -1,0 +1,41 @@
+flowchart LR
+  guest["Guest"]
+  student["Student"]
+  admin["Administrator"]
+  translator["Translation service (MyMemory)"]
+
+  subgraph system["Campus: Student Social Network"]
+    direction TB
+    uc1(["Register and log in"])
+    uc2(["Switch language: English, Kazakh, Russian"])
+    uc3(["Create, edit and delete own post with a photo"])
+    uc4(["Comment on and like posts"])
+    uc5(["Search students and follow them"])
+    uc6(["Save posts"])
+    uc7(["Create an event or study session"])
+    uc8(["Join an event or its waiting list"])
+    uc9(["Translate a post"])
+    uc10(["Read notifications"])
+    uc11(["Report a post"])
+    uc12(["See campus overview and search members"])
+    uc13(["Resolve reports, remove posts and events"])
+    uc14(["Change the account limit"])
+  end
+
+  guest --- uc1
+  guest --- uc2
+  student --- uc2
+  student --- uc3
+  student --- uc4
+  student --- uc5
+  student --- uc6
+  student --- uc7
+  student --- uc8
+  student --- uc9
+  student --- uc10
+  student --- uc11
+  uc9 --- translator
+  uc11 -. "goes to the report queue" .-> uc13
+  uc12 --- admin
+  uc13 --- admin
+  uc14 --- admin
