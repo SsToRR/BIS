@@ -131,13 +131,13 @@ function applyAccessibility() {
   document.documentElement.classList.toggle('a11y-large-text', state.accessibility.largeText);
   document.documentElement.classList.toggle('a11y-high-contrast', state.accessibility.highContrast);
   document.documentElement.classList.toggle('a11y-reduced-motion', state.accessibility.reduceMotion);
+}
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   document.documentElement.style.colorScheme = state.theme;
 }
 function themeButtonLabel() {
   return tr(state.theme === 'dark' ? 'lightTheme' : 'darkTheme');
-}
 }
 function saveFocus() {
   try { localStorage.setItem('campus-focus-timer', JSON.stringify(state.focus)); } catch {}

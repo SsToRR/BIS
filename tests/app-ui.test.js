@@ -9,11 +9,14 @@ const init = appSource.lastIndexOf('\ninit();');
 assert.ok(init > 0, 'App initialization should follow the renderers');
 const ui = { addEventListener() {} };
 const context = {
-  document: { querySelector: () => ui },
+  document: {
+    querySelector: () => ui,
+    documentElement: { classList: { toggle() {} }, dataset: {}, style: {} },
+  },
   window: ui,
 };
 vm.createContext(context);
-vm.runInContext(`${appSource.slice(0, init)}\nObject.assign(globalThis, { renderPostCard: postCard, state });`, context);
+vm.runInContext(`${appSource.slice(0, init)}\nObject.assign(globalThis, { renderPostCard: postCard, state, applyTheme, themeButtonLabel });`, context);
 
 const post = {
   post_id: 91,
@@ -62,4 +65,20 @@ test('another student does not see edit or delete controls', () => {
   const html = context.renderPostCard(post);
   assert.doesNotMatch(html, /data-action="edit-post"/);
   assert.doesNotMatch(html, /data-action="delete-post"/);
+});
+
+test('theme helpers are top-level and update documentElement theme', () => {
+  assert.equal(typeof context.applyTheme, 'function');
+  assert.equal(typeof context.themeButtonLabel, 'function');
+
+  context.state.theme = 'dark';
+  context.applyTheme();
+  assert.equal(context.document.documentElement.dataset.theme, 'dark');
+  assert.equal(context.document.documentElement.style.colorScheme, 'dark');
+  assert.equal(context.themeButtonLabel(), 'Light theme');
+
+  context.state.theme = 'light';
+  context.applyTheme();
+  assert.equal(context.document.documentElement.dataset.theme, 'light');
+  assert.equal(context.themeButtonLabel(), 'Dark theme');
 });
