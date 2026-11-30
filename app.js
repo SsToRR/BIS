@@ -131,13 +131,13 @@ function applyAccessibility() {
   document.documentElement.classList.toggle('a11y-large-text', state.accessibility.largeText);
   document.documentElement.classList.toggle('a11y-high-contrast', state.accessibility.highContrast);
   document.documentElement.classList.toggle('a11y-reduced-motion', state.accessibility.reduceMotion);
+}
 function applyTheme() {
   document.documentElement.dataset.theme = state.theme;
   document.documentElement.style.colorScheme = state.theme;
 }
 function themeButtonLabel() {
   return tr(state.theme === 'dark' ? 'lightTheme' : 'darkTheme');
-}
 }
 function saveFocus() {
   try { localStorage.setItem('campus-focus-timer', JSON.stringify(state.focus)); } catch {}
@@ -410,7 +410,10 @@ function eventCard(item) {
   const joined = item.my_status;
   const buttonLabel = joined ? tr('leaveEvent') : Number(item.attendee_count) >= Number(item.capacity) ? tr('joinWaitlist') : tr(item.kind === 'study' ? 'joinStudy' : 'joinEvent');
   const participantNames = (item.attendees || []).map(user => esc(user.full_name)).join(', ');
-  return `<article class="event-card panel"><div class="event-card-top"><span class="event-kind">${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))}</span><span class="event-capacity">${Number(item.attendee_count)}/${Number(item.capacity)} ${esc(tr('attendees'))}</span></div><h2>${esc(item.title)}</h2><p class="event-description">${esc(item.description || '')}</p><div class="event-details"><span>◷ ${esc(start)}</span><span>⌖ ${esc(item.location)}</span><span>${esc(tr('host'))}: ${esc(item.host_name)}</span>${Number(item.waitlist_count) ? `<span>◌ ${Number(item.waitlist_count)} ${esc(tr('waitingList'))}</span>` : ''}</div>${participantNames ? `<p class="event-participants"><b>${esc(tr('attendees'))}:</b> ${participantNames}${Number(item.attendee_count) > item.attendees.length ? ` +${Number(item.attendee_count) - item.attendees.length}` : ''}</p>` : ''}<div class="event-card-actions">${joined === 'waitlisted' ? `<span class="waitlist-position">${esc(tr('onWaitlist', { position: item.my_waitlist_position }))}</span>` : ''}<button class="button ${joined ? 'secondary' : ''} small" data-action="event-rsvp" data-id="${item.event_id}" data-joined="${joined || ''}">${esc(buttonLabel)}</button>${Number(item.user_id) === Number(state.user.user_id) ? `<button class="button ghost small" data-action="delete-event" data-id="${item.event_id}">Cancel event</button>` : ''}</div></article>`;
+  const cancelLabel = item.kind === 'study'
+    ? (state.i18n?.cancelStudy || 'Cancel study session')
+    : (state.i18n?.cancelEvent || 'Cancel event');
+  return `<article class="event-card panel"><div class="event-card-top"><span class="event-kind">${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))}</span><span class="event-capacity">${Number(item.attendee_count)}/${Number(item.capacity)} ${esc(tr('attendees'))}</span></div><h2>${esc(item.title)}</h2><p class="event-description">${esc(item.description || '')}</p><div class="event-details"><span>◷ ${esc(start)}</span><span>⌖ ${esc(item.location)}</span><span>${esc(tr('host'))}: ${esc(item.host_name)}</span>${Number(item.waitlist_count) ? `<span>◌ ${Number(item.waitlist_count)} ${esc(tr('waitingList'))}</span>` : ''}</div>${participantNames ? `<p class="event-participants"><b>${esc(tr('attendees'))}:</b> ${participantNames}${Number(item.attendee_count) > item.attendees.length ? ` +${Number(item.attendee_count) - item.attendees.length}` : ''}</p>` : ''}<div class="event-card-actions">${joined === 'waitlisted' ? `<span class="waitlist-position">${esc(tr('onWaitlist', { position: item.my_waitlist_position }))}</span>` : ''}<button class="button ${joined ? 'secondary' : ''} small" data-action="event-rsvp" data-id="${item.event_id}" data-joined="${joined || ''}">${esc(buttonLabel)}</button>${Number(item.user_id) === Number(state.user.user_id) ? `<button class="button ghost small" data-action="delete-event" data-id="${item.event_id}" data-kind="${item.kind}" aria-label="${esc(cancelLabel)}">${esc(cancelLabel)}</button>` : ''}</div></article>`;
 }
 function eventList() {
   return state.events.length ? `<section class="event-list">${state.events.map(eventCard).join('')}</section>` : empty('◷', tr('noEvents'), tr('noEventsBody'));
@@ -618,7 +621,9 @@ app.addEventListener('click', async event => {
       await refresh();
     }
     if (action === 'delete-event') {
-      if (confirm('Cancel this event and remove all RSVPs?')) {
+      const isStudySession = button.dataset.kind === 'study';
+      const fallback = isStudySession ? 'Cancel this study session and remove all RSVPs?' : 'Cancel this event and remove all RSVPs?';
+      if (confirm(state.i18n?.confirmCancelEvent || fallback)) {
         await api(`events/${button.dataset.id}`, { method: 'DELETE' });
         await refresh();
       }
@@ -655,7 +660,12 @@ app.addEventListener('click', async event => {
       await api(`users/${id}/follow`, { method: isFollowing || action === 'unfollow' ? 'DELETE' : 'POST' });
       await refresh();
     }
-    if (action === 'delete-post' && confirm(tr('deleteConfirm'))) { await api('posts/' + button.dataset.id, { method: 'DELETE' }); await refresh(); toast(tr('postDeleted')); }
+    if (action === 'delete-post' && confirm(tr('deleteConfirm'))) {
+      await api('posts/' + button.dataset.id, { method: 'DELETE' });
+      if (state.route === 'post') go('feed');
+      else await refresh();
+      toast(tr('postDeleted'));
+    }
     if (action === 'focus-comment') document.querySelector(`.comment-form[data-post="${button.dataset.id}"] input`)?.focus();
     if (action === 'connection-tab') { state.connectionTab = button.dataset.tab; render(); }
   } catch (error) { toast(error.message, true); }
