@@ -491,6 +491,7 @@ function render() {
   document.documentElement.lang = state.locale;
   state.i18n = messages[state.locale];
   applyAccessibility();
+  applyTheme();
   if (!state.user) { app.innerHTML = authPage(); return; }
   const content = state.route === 'discover' ? discoverPage() : state.route === 'profile' ? profilePage() : state.route === 'connections' ? connectionsPage() : state.route === 'saved' ? savedPage() : state.route === 'events' ? eventsPage() : state.route === 'study' ? studyPage() : state.route === 'admin' ? adminPage() : state.route === 'notifications' ? notificationPage() : state.route === 'post' ? singlePostPage() : feedPage();
   app.innerHTML = shell(content);
