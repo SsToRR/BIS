@@ -10,8 +10,13 @@ The commit history of this repository does not cover the whole project. This pag
 
 Who did which part before week 14 is recorded in the weekly speaking scripts, not in the commit authors:
 
-| Week | Script in the repository |
+| Stage | Script or file in the repository |
 |---|---|
-| 11 | `deliverables/Week_11_Team_Speaking_Script.docx` |
-| 12 | `deliverables/Team_Speech_and_Change_Summary.docx` |
-| 13 | `docs/team-speaking-script.md`, `docs/team-changes-and-speaking-scripts.docx`, `docs/team-responsibilities.md` |
+| Task 9, plan (October) | `docs/history/task9-presentation-plan.pptx`, `docs/history/task9-speaking-scripts.docx` |
+| Task 9, prototype video (October) | `docs/history/task9-presentation-prototype.pptx`, `docs/history/task9-video-script.docx` |
+| Zip archives from the team chat | `docs/history/app-v1.0-2026-10-26.zip`, `docs/history/app-v1.1-2026-11-08.zip` |
+| Week 10 | `docs/history/week10-group-presentation-script.md` |
+| Week 11 | `deliverables/Week_11_Team_Speaking_Script.docx` |
+| Week 12 | `deliverables/Team_Speech_and_Change_Summary.docx` |
+| Week 13 | `docs/team-speaking-script.md`, `docs/team-changes-and-speaking-scripts.docx`, `docs/team-responsibilities.md` |
+| Week 14 | Each member's own commits and pull requests |
