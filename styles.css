@@ -911,6 +911,7 @@ button { -webkit-appearance: none; }
 .translation-panel select {
   width: 100%;
   max-width: none;
+}
 
 /* Week 14: post photos, notifications, administration, and theme support */
 .notification-button {
