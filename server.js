@@ -455,7 +455,7 @@ async function api(req, res, url) {
 
   if (/^events\/\d+\/rsvp$/.test(route) && method === 'POST') {
     const id = Number(parts[1]);
-    const event = await one('SELECT event_id,starts_at FROM events WHERE event_id=?', id);
+    const event = await one('SELECT event_id,user_id,starts_at FROM events WHERE event_id=?', id);
     if (!event) fail(404, 'Event not found.');
     if (Date.parse(event.starts_at) <= Date.now()) fail(409, 'This session has already started.');
     await run('INSERT OR IGNORE INTO event_rsvps(event_id,user_id,created_at) VALUES(?,?,?)', id, me.user_id, new Date().toISOString());
@@ -584,7 +584,8 @@ async function api(req, res, url) {
 
   if (/^posts\/\d+\/bookmark$/.test(route) && method === 'POST') {
     const id = Number(parts[1]);
-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
+    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
+    if (!post) fail(404, 'Post not found.');
     await run('INSERT OR IGNORE INTO bookmarks(post_id,user_id,created_at) VALUES(?,?,?)', id, me.user_id, new Date().toISOString());
     return json(res, 200, { saved: true });
   }
@@ -594,14 +595,18 @@ async function api(req, res, url) {
   }
   if (/^posts\/\d+\/likes$/.test(route) && method === 'DELETE') {
     await run('DELETE FROM likes WHERE post_id=? AND user_id=?', Number(parts[1]), me.user_id);
+    const existing = await one('SELECT rsvp_id FROM event_rsvps WHERE event_id=? AND user_id=?', id, me.user_id);
     return json(res, 200, { liked: false });
+    if (!existing) await createNotification(event.user_id, me.user_id, 'rsvp', null, id);
   }
 
   if (/^posts\/\d+\/comments$/.test(route) && method === 'POST') {
     const id = Number(parts[1]);
     const b = await body(req);
     const content = text(b.content, 'Comment', 500);
-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
+    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
+    if (!post) fail(404, 'Post not found.');
+    const existing = await one('SELECT like_id FROM likes WHERE post_id=? AND user_id=?', id, me.user_id);
     await run('INSERT INTO comments(post_id,user_id,content,created_at) VALUES(?,?,?,?)', id, me.user_id, content, new Date().toISOString());
     return json(res, 201, { ok: true });
   }
@@ -669,6 +674,16 @@ const server = http.createServer(async (req, res) => {
     const target = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
     const file = path.resolve(ROOT, target);
     if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return json(res, 404, { error: 'Not found.' });
+  if (/^posts\/\d+$/.test(route) && method === 'GET') {
+    const id = Number(parts[1]);
+    const post = await one(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
+      (SELECT COUNT(*) FROM likes l WHERE l.post_id=p.post_id) AS like_count,
+      (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.post_id) AS comment_count
+      FROM posts p JOIN users u USING(user_id) WHERE p.post_id=?`, id);
+    if (!post) fail(404, 'Post not found.');
+    return json(res, 200, { post: await postShape(post, me.user_id) });
+  }
+
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'" });
     fs.createReadStream(file).pipe(res);
   } catch {
@@ -686,3 +701,7 @@ if (require.main === module) {
 }
 
 module.exports = { handleApi, ensureSchema, server };
+    if (!existing) await createNotification(post.user_id, me.user_id, 'like', id);
+    await createNotification(post.user_id, me.user_id, 'comment', id);
+    const existing = await one('SELECT follow_id FROM follows WHERE follower_id=? AND following_id=?', me.user_id, id);
+    if (!existing) await createNotification(id, me.user_id, 'follow');

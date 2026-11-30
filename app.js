@@ -29,7 +29,13 @@ const messages = {
     translate: 'Translate', translationTitle: 'Translate this post', translationInstructions: 'Choose the post language and the language you want to translate it into. The target starts with your app language.', translationLabel: 'Translation: {source} → {target}', translateFrom: 'Post language', translateTo: 'Translate into', translateSourcePlaceholder: 'Choose a language', translateDisclosure: 'When you translate, MyMemory receives the post text and selected languages. It is an external service, so avoid translating private or sensitive details.', translationQualityNote: 'Automatic translations may miss context. The service has a daily usage limit. Check important details.', translateAction: 'Translate → {language}', translateAgain: 'Try again', translating: 'Translating…', translationProgress: 'Translation is in progress. Longer posts may take a little while.', translationChooseSource: 'Choose the language of the post to continue.', translationFailed: 'Could not translate this post right now. Your original post is unchanged. Please try again.', translationLimit: 'The translation service has reached its usage limit. Please try again later.', translationSameLanguage: 'Source and target are both {language}. Choose a different target language.', translationSameLanguageError: 'Choose different source and target languages.', sourceEnglish: 'English', sourceKazakh: 'Kazakh', sourceRussian: 'Russian',
     accessibility: 'Accessibility', darkTheme: 'Dark theme', lightTheme: 'Light theme', textSize: 'Larger text', highContrast: 'High contrast', reduceMotion: 'Reduce motion',
     focusTitle: 'Focus timer', focusSubtitle: 'A quiet sprint for your next study session.', focusSprint: '25 minute focus', shortBreak: '5 minute break', startTimer: 'Start', pauseTimer: 'Pause', resetTimer: 'Reset', focusFinished: 'Focus sprint complete. Take a short break.', breakFinished: 'Break finished. Ready for another focus sprint?',
-    adminTitle: 'Campus capacity', adminSubtitle: 'Set the maximum number of student accounts allowed to register.', accountCapacity: 'Maximum student accounts', currentStudents: '{count} student accounts are registered.', saveCapacity: 'Save capacity', capacitySaved: 'Campus capacity updated.',
+    adminTitle: 'Admin panel', adminSubtitle: 'Manage campus membership, content, events, and account capacity.', accountCapacity: 'Maximum student accounts', currentStudents: '{count} student accounts are registered.', saveCapacity: 'Save capacity', capacitySaved: 'Campus capacity updated.',
+    theme: 'Theme', darkTheme: 'Dark mode', lightTheme: 'Light mode', notifications: 'Notifications', noNotifications: 'No notifications yet', noNotificationsBody: 'Likes, comments, follows, and study RSVPs will appear here.', markAllRead: 'Mark all as read',
+    notificationLike: '{name} liked your post.', notificationComment: '{name} commented on your post.', notificationFollow: '{name} followed you.', notificationRsvp: '{name} joined your event or study session.',
+    addPhoto: 'Add a photo', photoDescription: 'Photo description', removePhoto: 'Remove current photo', photoTooLarge: 'Choose an image smaller than 1.4 MB.', photoType: 'Choose a PNG, JPEG, or WebP image.',
+    reportPost: 'Report post', reportConfirm: 'Send this post to the campus admin team for review?', reportSent: 'Post sent for review.', reportPostAction: 'Remove post', resolveReport: 'Resolve report', reportQueue: 'Open post reports', reportEmpty: 'No open post reports',
+    adminOverview: 'Campus overview', adminUsers: 'Members', adminEvents: 'Events and study sessions', adminPosts: 'Reported posts', adminUserCount: 'Members', adminPostCount: 'Posts', adminEventCount: 'Events and sessions', adminReportCount: 'Open reports', adminSearch: 'Search members by name, email, or major', adminNoUsers: 'No members match this search.', adminNoEvents: 'No campus events or study sessions to manage.',
+    cancelEvent: 'Cancel event', cancelStudy: 'Cancel session', adminRemoveEvent: 'Remove', postDetailTitle: 'Post', postDetailSubtitle: 'Shared with your campus community.', confirmCancelEvent: 'Cancel this event or study session and remove all RSVPs?',
   },
   kk: {
     addPhoto: 'Фото қосу', replacePhoto: 'Фотоны ауыстыру', removePhoto: 'Фотоны өшіру',
@@ -76,15 +82,27 @@ Object.assign(messages.kk, {
   eventsNav: 'Іс-шаралар', eventsTitle: 'Кампус іс-шаралары', eventsSubtitle: 'Іс-шара тауып, қатысу орныңызды сақтаңыз.', studyNav: 'Бірге оқу', studyTitle: 'Бірге оқу', studySubtitle: 'Тыныш оқу кездесуін ұйымдастырып, курстастарыңызды шақырыңыз.', adminNav: 'Әкімші параметрлері',
   createEvent: 'Іс-шара қосу', createStudy: 'Оқу кездесуін қосу', titleLabel: 'Атауы', descriptionLabel: 'Сипаттамасы', locationLabel: 'Өтетін орны', dateTimeLabel: 'Күні мен уақыты', capacityLabel: 'Орын саны', publishEvent: 'Жариялау', publishStudy: 'Кездесуді жариялау', attendees: 'қатысушы', waitingList: 'күту тізімі', host: 'Ұйымдастырушы', joinEvent: 'Қатысу', joinStudy: 'Кездесуге қосылу', joinWaitlist: 'Күту тізіміне қосылу', leaveEvent: 'Қатысудан бас тарту', onWaitlist: 'Күту тізіміндегі орны: {position}', noEvents: 'Алдағы кездесулер жоқ', noEventsBody: 'Кампусыңызда алғашқы кездесуді ұйымдастырыңыз.', eventCreated: 'Іс-шара күнтізбеге қосылды.', studyCreated: 'Оқу кездесуі жарияланды.',
   translate: 'Аудару', translationTitle: 'Жазбаны аудару', translationInstructions: 'Жазба тілін және қай тілге аудару керегін таңдаңыз. Бастапқыда аудару тілі қолданба тілімен бірдей болады.', translationLabel: 'Аударма: {source} → {target}', translateFrom: 'Жазба тілі', translateTo: 'Қай тілге аудару?', translateSourcePlaceholder: 'Тілді таңдаңыз', translateDisclosure: 'Аударуды таңдағанда, жазба мәтіні мен тілдер MyMemory қызметіне жіберіледі. Бұл — сыртқы қызмет. Жеке немесе құпия ақпаратты аудармаңыз.', translationQualityNote: 'Автоматты аудармада контекст жоғалуы мүмкін. Қызметтің күндік шегі бар. Маңызды ақпаратты тексеріңіз.', translateAction: 'Аудару → {language}', translateAgain: 'Қайталау', translating: 'Аударылуда…', translationProgress: 'Аударма жүріп жатыр. Ұзақ жазбаны аударуға біраз уақыт кетуі мүмкін.', translationChooseSource: 'Жалғастыру үшін жазба тілін таңдаңыз.', translationFailed: 'Қазір аудару мүмкін болмады. Бастапқы жазба өзгерген жоқ. Қайталап көріңіз.', translationLimit: 'Аударма қызметінің қолданыс шегіне жетті. Кейінірек қайталап көріңіз.', translationSameLanguage: 'Бастапқы және аудару тілдері бірдей: {language}. Басқа аудару тілін таңдаңыз.', translationSameLanguageError: 'Бастапқы және аудару тілдері әртүрлі болуы керек.', sourceEnglish: 'Ағылшын тілі', sourceKazakh: 'Қазақ тілі', sourceRussian: 'Орыс тілі',
-  accessibility: 'Қолжетімділік', darkTheme: 'Қараңғы тақырып', lightTheme: 'Жарық тақырып', textSize: 'Үлкен қаріп', highContrast: 'Жоғары контраст', reduceMotion: 'Қозғалысты азайту', focusTitle: 'Зейін таймері', focusSubtitle: 'Келесі оқу сессиясына тыныш таймер.', focusSprint: '25 минут оқу', shortBreak: '5 минут үзіліс', startTimer: 'Бастау', pauseTimer: 'Үзіліс', resetTimer: 'Қайта бастау', focusFinished: 'Оқу уақыты аяқталды. Қысқа үзіліс жасаңыз.', breakFinished: 'Үзіліс аяқталды. Қайта оқуға дайынсыз ба?',
-  adminTitle: 'Кампус сыйымдылығы', adminSubtitle: 'Тіркеле алатын студент аккаунттарының ең көп санын белгілеңіз.', accountCapacity: 'Студент аккаунттарының шегі', currentStudents: 'Тіркелген студент аккаунттары: {count}.', saveCapacity: 'Шекті сақтау', capacitySaved: 'Кампус шегі жаңартылды.',
+  accessibility: 'Қолжетімділік', textSize: 'Үлкен қаріп', highContrast: 'Жоғары контраст', reduceMotion: 'Қозғалысты азайту', focusTitle: 'Зейін таймері', focusSubtitle: 'Келесі оқу сессиясына тыныш таймер.', focusSprint: '25 минут оқу', shortBreak: '5 минут үзіліс', startTimer: 'Бастау', pauseTimer: 'Үзіліс', resetTimer: 'Қайта бастау', focusFinished: 'Оқу уақыты аяқталды. Қысқа үзіліс жасаңыз.', breakFinished: 'Үзіліс аяқталды. Қайта оқуға дайынсыз ба?',
+  adminTitle: 'Әкімші панелі', adminSubtitle: 'Кампус мүшелерін, жазбаларды, іс-шараларды және аккаунт шегін басқарыңыз.', accountCapacity: 'Студент аккаунттарының ең көп саны', currentStudents: 'Тіркелген аккаунттар: {count}.', saveCapacity: 'Шекті сақтау', capacitySaved: 'Кампус шегі жаңартылды.',
+  adminNav: 'Әкімші панелі', theme: 'Тақырып', darkTheme: 'Қараңғы режим', lightTheme: 'Жарық режим', notifications: 'Хабарландырулар', noNotifications: 'Әзірге хабарландыру жоқ', noNotificationsBody: 'Ұнатулар, пікірлер, жазылымдар және оқу кездесуіне тіркелулер осында көрінеді.', markAllRead: 'Барлығын оқылды деп белгілеу',
+  notificationLike: '{name} жазбаңызды ұнатты.', notificationComment: '{name} жазбаңызға пікір қалдырды.', notificationFollow: '{name} сізге жазылды.', notificationRsvp: '{name} іс-шараңызға не оқу кездесуіңізге қосылды.',
+  addPhoto: 'Фото қосу', photoDescription: 'Фото сипаттамасы', removePhoto: 'Ағымдағы фотосуретті жою', photoTooLarge: 'Өлшемі 1,4 МБ-тан аз сурет таңдаңыз.', photoType: 'PNG, JPEG немесе WebP суретін таңдаңыз.',
+  reportPost: 'Жазбаға шағымдану', reportConfirm: 'Бұл жазбаны әкімші тобына тексеруге жібересіз бе?', reportSent: 'Жазба тексеруге жіберілді.', reportPostAction: 'Жазбаны жою', resolveReport: 'Шағымды шешу', reportQueue: 'Ашық шағымдар', reportEmpty: 'Ашық шағым жоқ',
+  adminOverview: 'Кампус туралы мәлімет', adminUsers: 'Мүшелер', adminEvents: 'Іс-шаралар мен оқу кездесулері', adminUserCount: 'Мүшелер', adminPostCount: 'Жазбалар', adminEventCount: 'Іс-шаралар мен кездесулер', adminReportCount: 'Ашық шағымдар', adminSearch: 'Аты, пошта немесе мамандық бойынша іздеу', adminNoUsers: 'Сәйкес мүшелер табылмады.', adminNoEvents: 'Басқарылатын іс-шаралар немесе оқу кездесулері жоқ.',
+  cancelEvent: 'Іс-шарадан бас тарту', cancelStudy: 'Кездесуден бас тарту', adminRemoveEvent: 'Жою', postDetailTitle: 'Жазба', postDetailSubtitle: 'Кампус қауымдастығымен бөлісілген.', confirmCancelEvent: 'Бұл іс-шараны не оқу кездесуін тоқтатып, барлық тіркелуді жоясыз ба?',
 });
 Object.assign(messages.ru, {
   eventsNav: 'События', eventsTitle: 'События кампуса', eventsSubtitle: 'Найдите событие и забронируйте место.', studyNav: 'Учиться вместе', studyTitle: 'Учиться вместе', studySubtitle: 'Создайте совместную учебную встречу и пригласите однокурсников.', adminNav: 'Настройки администратора',
   createEvent: 'Создать событие', createStudy: 'Создать учебную встречу', titleLabel: 'Название', descriptionLabel: 'Описание', locationLabel: 'Место', dateTimeLabel: 'Дата и время', capacityLabel: 'Места', publishEvent: 'Опубликовать событие', publishStudy: 'Опубликовать встречу', attendees: 'участников', waitingList: 'в листе ожидания', host: 'Организатор', joinEvent: 'Записаться', joinStudy: 'Присоединиться', joinWaitlist: 'Встать в лист ожидания', leaveEvent: 'Отменить запись', onWaitlist: 'Место в листе ожидания: {position}', noEvents: 'Предстоящих встреч пока нет', noEventsBody: 'Создайте первую встречу для кампуса.', eventCreated: 'Событие добавлено в календарь.', studyCreated: 'Учебная встреча опубликована.',
   translate: 'Перевести', translationTitle: 'Перевести этот пост', translationInstructions: 'Выберите язык поста и язык перевода. Изначально выбран язык приложения.', translationLabel: 'Перевод: {source} → {target}', translateFrom: 'Язык поста', translateTo: 'Перевести на', translateSourcePlaceholder: 'Выберите язык', translateDisclosure: 'При переводе текст поста и выбранные языки отправляются в MyMemory — внешний сервис. Не переводите личную или конфиденциальную информацию.', translationQualityNote: 'Автоматический перевод может упустить контекст. У сервиса есть дневной лимит. Проверьте важные детали.', translateAction: 'Перевести → {language}', translateAgain: 'Попробовать ещё раз', translating: 'Переводим…', translationProgress: 'Идёт перевод. Длинный пост может переводиться чуть дольше.', translationChooseSource: 'Чтобы продолжить, выберите язык поста.', translationFailed: 'Сейчас не удалось перевести пост. Оригинал не изменился. Попробуйте ещё раз.', translationLimit: 'Сервис перевода достиг лимита использования. Попробуйте позже.', translationSameLanguage: 'Языки источника и перевода совпадают: {language}. Выберите другой язык перевода.', translationSameLanguageError: 'Выберите разные языки источника и перевода.', sourceEnglish: 'Английский', sourceKazakh: 'Казахский', sourceRussian: 'Русский',
-  accessibility: 'Доступность', darkTheme: 'Тёмная тема', lightTheme: 'Светлая тема', textSize: 'Крупный текст', highContrast: 'Высокая контрастность', reduceMotion: 'Меньше анимации', focusTitle: 'Таймер фокуса', focusSubtitle: 'Тихий таймер для следующей учебной сессии.', focusSprint: '25 минут учёбы', shortBreak: 'Перерыв 5 минут', startTimer: 'Начать', pauseTimer: 'Пауза', resetTimer: 'Сбросить', focusFinished: 'Учебный спринт завершён. Сделайте короткий перерыв.', breakFinished: 'Перерыв окончен. Готовы продолжить?',
-  adminTitle: 'Вместимость кампуса', adminSubtitle: 'Установите максимальное число аккаунтов студентов.', accountCapacity: 'Максимум аккаунтов студентов', currentStudents: 'Зарегистрировано аккаунтов: {count}.', saveCapacity: 'Сохранить лимит', capacitySaved: 'Лимит кампуса обновлён.',
+  accessibility: 'Доступность', textSize: 'Крупный текст', highContrast: 'Высокая контрастность', reduceMotion: 'Меньше анимации', focusTitle: 'Таймер фокуса', focusSubtitle: 'Тихий таймер для следующей учебной сессии.', focusSprint: '25 минут учёбы', shortBreak: 'Перерыв 5 минут', startTimer: 'Начать', pauseTimer: 'Пауза', resetTimer: 'Сбросить', focusFinished: 'Учебный спринт завершён. Сделайте короткий перерыв.', breakFinished: 'Перерыв окончен. Готовы продолжить?',
+  adminTitle: 'Панель администратора', adminSubtitle: 'Управляйте участниками кампуса, постами, событиями и лимитом аккаунтов.', accountCapacity: 'Максимум аккаунтов студентов', currentStudents: 'Зарегистрировано аккаунтов: {count}.', saveCapacity: 'Сохранить лимит', capacitySaved: 'Лимит кампуса обновлён.',
+  adminNav: 'Панель администратора', theme: 'Тема', darkTheme: 'Тёмная тема', lightTheme: 'Светлая тема', notifications: 'Уведомления', noNotifications: 'Уведомлений пока нет', noNotificationsBody: 'Здесь появятся отметки «Нравится», комментарии, подписки и записи на встречи.', markAllRead: 'Отметить всё прочитанным',
+  notificationLike: '{name} оценил(а) ваш пост.', notificationComment: '{name} прокомментировал(а) ваш пост.', notificationFollow: '{name} подписался(-ась) на вас.', notificationRsvp: '{name} записался(-ась) на событие или учебную встречу.',
+  addPhoto: 'Добавить фото', photoDescription: 'Описание фото', removePhoto: 'Удалить текущее фото', photoTooLarge: 'Выберите изображение размером меньше 1,4 МБ.', photoType: 'Выберите изображение PNG, JPEG или WebP.',
+  reportPost: 'Пожаловаться на пост', reportConfirm: 'Отправить этот пост администраторам на проверку?', reportSent: 'Пост отправлен на проверку.', reportPostAction: 'Удалить пост', resolveReport: 'Закрыть жалобу', reportQueue: 'Открытые жалобы', reportEmpty: 'Открытых жалоб нет',
+  adminOverview: 'Обзор кампуса', adminUsers: 'Участники', adminEvents: 'События и учебные встречи', adminUserCount: 'Участники', adminPostCount: 'Посты', adminEventCount: 'События и встречи', adminReportCount: 'Открытые жалобы', adminSearch: 'Поиск по имени, почте или специальности', adminNoUsers: 'Участники не найдены.', adminNoEvents: 'Нет событий или учебных встреч для управления.',
+  cancelEvent: 'Отменить событие', cancelStudy: 'Отменить встречу', adminRemoveEvent: 'Удалить', postDetailTitle: 'Пост', postDetailSubtitle: 'Опубликован в сообществе кампуса.', confirmCancelEvent: 'Отменить событие или встречу и удалить все записи?',
 });
 
 const storedLocale = (() => { try { return localStorage.getItem('campus-locale'); } catch { return null; } })();
@@ -113,8 +131,9 @@ const storedFocus = readLocalJson('campus-focus-timer', {});
 const state = {
   user: null, route: 'feed', profileId: null, search: '', students: [], posts: [], profile: null,
   connections: null, authMode: 'login', loading: false, editingPostId: null, locale: messages[storedLocale] ? storedLocale : 'en',
-  connectionTab: 'following', meta: { session_days: 30, max_users: 500 }, events: [], adminSettings: null,
-  translations: {}, theme: storedTheme === 'dark' ? 'dark' : 'light', accessibility: { largeText: Boolean(storedAccessibility.largeText), highContrast: Boolean(storedAccessibility.highContrast), reduceMotion: Boolean(storedAccessibility.reduceMotion) },
+  connectionTab: 'following', meta: { session_days: 30, max_users: 500 }, events: [], adminSettings: null, adminData: null, adminSearch: '',
+  notifications: [], notificationUnread: 0, theme: storedTheme === 'dark' ? 'dark' : 'light', singlePost: null,
+  translations: {}, accessibility: { largeText: Boolean(storedAccessibility.largeText), highContrast: Boolean(storedAccessibility.highContrast), reduceMotion: Boolean(storedAccessibility.reduceMotion) },
   focus: { mode: storedFocus.mode === 'break' ? 'break' : 'focus', secondsLeft: Number.isInteger(storedFocus.secondsLeft) ? storedFocus.secondsLeft : 1500, activeUntil: Number.isFinite(storedFocus.activeUntil) ? storedFocus.activeUntil : null },
 };
 if (state.focus.activeUntil) state.focus.secondsLeft = Math.max(0, Math.ceil((state.focus.activeUntil - Date.now()) / 1000));
@@ -270,7 +289,7 @@ function toast(message, error = false) {
 function go(route, id = null) {
   state.route = route;
   state.profileId = id;
-  history.pushState({ route, id }, '', route === 'profile' ? `#profile/${id}` : `#${route}`);
+  history.pushState({ route, id }, '', route === 'profile' || route === 'post' ? `#${route}/${id}` : `#${route}`);
   loadPage();
 }
 window.addEventListener('popstate', () => {
@@ -306,6 +325,7 @@ function shell(content) {
 }
 
 function postCard(p){
+  const notificationBadge = state.notificationUnread ? `<span class="notification-count" data-notification-count>${state.notificationUnread > 99 ? '99+' : state.notificationUnread}</span>` : '<span class="notification-count" data-notification-count hidden></span>';
   const fallback = { edit: 'Edit post', remove: 'Delete post', cancel: 'Cancel', saveChanges: 'Save changes', edited: 'edited', like: 'Like', liked: 'Liked', comment: 'Comment', save: 'Save', saved: 'Saved', likes: 'likes', comments: 'comments', commentPlaceholder: 'Write a kind comment…', send: 'Send' };
   const label = key => state.i18n?.[key] || fallback[key] || key;
   const owner = Number(p.user_id) === Number(state.user.user_id);
@@ -446,7 +466,9 @@ function render() {
 }
 async function loadSidebar() {
   try {
-    const [connections, result] = await Promise.all([api('connections'), api('users')]);
+    const [connections, result, notifications] = await Promise.all([api('connections'), api('users'), api('notifications?summary=1')]);
+    state.notificationUnread = notifications.unread_count;
+    updateNotificationBadges();
     const stats = document.querySelector('#mini-stats');
     const suggestions = document.querySelector('#suggestions');
     if (stats) stats.innerHTML = `<div class="stat-row"><span>${esc(tr('following'))}</span><strong>${connections.following.length}</strong></div><div class="stat-row"><span>${esc(tr('followers'))}</span><strong>${connections.followers.length}</strong></div>`;
@@ -481,6 +503,13 @@ async function refresh() {
   else if (state.route === 'admin' && state.user.role === 'admin') state.adminSettings = await api('admin/settings');
   else state.posts = (await api('feed')).posts;
   render();
+}
+
+function updateNotificationBadges() {
+  for (const badge of document.querySelectorAll('[data-notification-count]')) {
+    badge.hidden = !state.notificationUnread;
+    badge.textContent = state.notificationUnread > 99 ? '99+' : String(state.notificationUnread || '');
+  }
 }
 
 function imageFileData(file) {
