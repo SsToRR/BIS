@@ -1,0 +1,11 @@
+flowchart LR
+  browser["Browser<br/>index.html, styles.css, app.js<br/>3 languages, themes"]
+  api["Node.js API<br/>server.js<br/>sessions, validation, rules"]
+  sqlite[("SQLite file<br/>local run and tests")]
+  postgres[("Neon Postgres<br/>Vercel deployment")]
+  mymemory["MyMemory<br/>translation service"]
+
+  browser -- "JSON over HTTP, session cookie" --> api
+  api -- "parameterized SQL" --> sqlite
+  api -- "parameterized SQL when DATABASE_URL is set" --> postgres
+  api -- "post text for translation" --> mymemory

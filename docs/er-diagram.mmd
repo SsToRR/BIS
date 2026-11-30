@@ -1,0 +1,93 @@
+erDiagram
+  USERS {
+    INTEGER user_id PK
+    TEXT full_name
+    TEXT email UK
+    TEXT password_hash
+    TEXT major
+    TEXT faculty
+    TEXT role
+  }
+  SESSIONS {
+    INTEGER session_id PK
+    INTEGER user_id FK
+    TEXT token_hash UK
+    TEXT expires_at
+  }
+  POSTS {
+    INTEGER post_id PK
+    INTEGER user_id FK
+    TEXT content
+    TEXT image_data
+    TEXT updated_at
+  }
+  COMMENTS {
+    INTEGER comment_id PK
+    INTEGER post_id FK
+    INTEGER user_id FK
+    TEXT content
+  }
+  LIKES {
+    INTEGER like_id PK
+    INTEGER post_id FK
+    INTEGER user_id FK
+  }
+  BOOKMARKS {
+    INTEGER bookmark_id PK
+    INTEGER user_id FK
+    INTEGER post_id FK
+  }
+  FOLLOWS {
+    INTEGER follow_id PK
+    INTEGER follower_id FK
+    INTEGER following_id FK
+  }
+  EVENTS {
+    INTEGER event_id PK
+    INTEGER user_id FK
+    TEXT kind
+    TEXT title
+    TEXT starts_at
+    INTEGER capacity
+  }
+  EVENT_RSVPS {
+    INTEGER rsvp_id PK
+    INTEGER event_id FK
+    INTEGER user_id FK
+  }
+  NOTIFICATIONS {
+    INTEGER notification_id PK
+    INTEGER recipient_id FK
+    INTEGER actor_id FK
+    INTEGER post_id FK
+    INTEGER event_id FK
+    TEXT kind
+    TEXT read_at
+  }
+  POST_REPORTS {
+    INTEGER report_id PK
+    INTEGER post_id FK
+    INTEGER reporter_id FK
+    TEXT status
+  }
+  APP_SETTINGS {
+    TEXT setting_key PK
+    TEXT setting_value
+  }
+  USERS ||--o{ SESSIONS : "logs in with"
+  USERS ||--o{ POSTS : writes
+  USERS ||--o{ COMMENTS : writes
+  POSTS ||--o{ COMMENTS : has
+  USERS ||--o{ LIKES : gives
+  POSTS ||--o{ LIKES : receives
+  USERS ||--o{ BOOKMARKS : saves
+  POSTS ||--o{ BOOKMARKS : "saved in"
+  USERS ||--o{ FOLLOWS : "follower / following"
+  USERS ||--o{ EVENTS : hosts
+  EVENTS ||--o{ EVENT_RSVPS : has
+  USERS ||--o{ EVENT_RSVPS : joins
+  USERS ||--o{ NOTIFICATIONS : "recipient / actor"
+  POSTS ||--o{ NOTIFICATIONS : about
+  EVENTS ||--o{ NOTIFICATIONS : about
+  POSTS ||--o{ POST_REPORTS : "reported in"
+  USERS ||--o{ POST_REPORTS : reports
