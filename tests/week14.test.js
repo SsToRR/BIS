@@ -98,6 +98,8 @@ before(async () => {
 beforeEach(resetDatabase);
 
 after(async () => {
+  // Windows cannot delete the folder while the server still holds the SQLite file open.
+  require('../server').closeDatabase();
   if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
   if (originalDbFile === undefined) delete process.env.DB_FILE;
   else process.env.DB_FILE = originalDbFile;

@@ -812,4 +812,11 @@ if (require.main === module) {
   });
 }
 
-module.exports = { handleApi, ensureSchema, server };
+// Lets in-process tests release the SQLite file before they delete their temporary folder.
+function closeDatabase() {
+  if (db) db.close();
+  db = null;
+  schemaPromise = null;
+}
+
+module.exports = { handleApi, ensureSchema, server, closeDatabase };
