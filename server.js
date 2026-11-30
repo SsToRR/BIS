@@ -212,6 +212,11 @@ function text(value, field, max, { optional = false } = {}) {
   return result;
 }
 
+async function createNotification(recipientId, actorId, kind, postId = null, eventId = null) {
+  if (!recipientId || Number(recipientId) === Number(actorId)) return;
+  await run('INSERT INTO notifications(recipient_id,actor_id,kind,post_id,event_id,created_at) VALUES(?,?,?,?,?,?)', recipientId, actorId, kind, postId, eventId, new Date().toISOString());
+}
+
 function validatePostImage(value) {
   if (value == null || value === '') return '';
   if (typeof value !== 'string') fail(400, POST_IMAGE_TYPE_ERROR);
@@ -428,6 +433,97 @@ async function api(req, res, url) {
     return json(res, 200, { max_users: maxUsers, registered_users: Number(registered.count) });
   }
 
+  if (method === 'GET' && route === 'notifications') {
+    const unread = await one('SELECT COUNT(*) AS count FROM notifications WHERE recipient_id=? AND read_at IS NULL', me.user_id);
+    if (url.searchParams.get('summary') === '1') return json(res, 200, { unread_count: Number(unread.count), notifications: [] });
+    const rows = await q(`SELECT n.notification_id,n.actor_id,n.kind,n.post_id,n.event_id,n.created_at,n.read_at,
+      u.full_name AS actor_name,p.content AS post_content,e.title AS event_title,e.kind AS event_kind
+      FROM notifications n JOIN users u ON u.user_id=n.actor_id
+      LEFT JOIN posts p ON p.post_id=n.post_id LEFT JOIN events e ON e.event_id=n.event_id
+      WHERE n.recipient_id=? ORDER BY n.created_at DESC LIMIT 60`, me.user_id);
+    return json(res, 200, { unread_count: Number(unread.count), notifications: rows.map(row => ({
+      ...row,
+      notification_id: Number(row.notification_id),
+      actor_id: Number(row.actor_id),
+      post_id: row.post_id == null ? null : Number(row.post_id),
+      event_id: row.event_id == null ? null : Number(row.event_id),
+    })) });
+  }
+
+  if (method === 'POST' && route === 'notifications/read-all') {
+    await run('UPDATE notifications SET read_at=? WHERE recipient_id=? AND read_at IS NULL', new Date().toISOString(), me.user_id);
+    return json(res, 200, { ok: true });
+  }
+
+  if (/^notifications\/\d+\/read$/.test(route) && method === 'POST') {
+    const notificationId = Number(parts[1]);
+    await run('UPDATE notifications SET read_at=? WHERE notification_id=? AND recipient_id=? AND read_at IS NULL', new Date().toISOString(), notificationId, me.user_id);
+    return json(res, 200, { ok: true });
+  }
+
+  if (method === 'GET' && route === 'admin/overview') {
+    requireAdmin(me);
+    const [users, posts, events, reports] = await Promise.all([
+      one('SELECT COUNT(*) AS count FROM users'),
+      one('SELECT COUNT(*) AS count FROM posts'),
+      one('SELECT COUNT(*) AS count FROM events'),
+      one("SELECT COUNT(*) AS count FROM post_reports WHERE status='open'"),
+    ]);
+    return json(res, 200, { users: Number(users.count), posts: Number(posts.count), events: Number(events.count), open_reports: Number(reports.count) });
+  }
+
+  if (method === 'GET' && route === 'admin/users') {
+    requireAdmin(me);
+    const search = '%' + String(url.searchParams.get('q') || '').trim().slice(0, 100) + '%';
+    const users = await q('SELECT user_id,full_name,email,major,faculty,role,created_at FROM users WHERE full_name LIKE ? OR email LIKE ? OR major LIKE ? ORDER BY full_name LIMIT 100', search, search, search);
+    return json(res, 200, { users: users.map(user => ({ ...user, user_id: Number(user.user_id) })) });
+  }
+
+  if (method === 'GET' && route === 'admin/reports') {
+    requireAdmin(me);
+    const reports = await q(`SELECT r.report_id,r.post_id,r.reason,r.created_at,p.content AS post_content,
+      p.user_id AS post_author_id,author.full_name AS post_author,reporter.full_name AS reporter_name
+      FROM post_reports r JOIN posts p ON p.post_id=r.post_id
+      JOIN users author ON author.user_id=p.user_id JOIN users reporter ON reporter.user_id=r.reporter_id
+      WHERE r.status='open' ORDER BY r.created_at DESC LIMIT 100`);
+    return json(res, 200, { reports: reports.map(report => ({
+      ...report,
+      report_id: Number(report.report_id),
+      post_id: Number(report.post_id),
+      post_author_id: Number(report.post_author_id),
+    })) });
+  }
+
+  if (method === 'POST' && /^admin\/reports\/\d+\/resolve$/.test(route)) {
+    requireAdmin(me);
+    const reportId = Number(parts[2]);
+    const updated = await run("UPDATE post_reports SET status='resolved',resolved_at=? WHERE report_id=? AND status='open'", new Date().toISOString(), reportId);
+    if (!updated.changes) fail(404, 'Report not found.');
+    return json(res, 200, { ok: true });
+  }
+
+  if (method === 'GET' && route === 'admin/events') {
+    requireAdmin(me);
+    const events = await q('SELECT e.event_id,e.user_id,e.kind,e.title,e.location,e.starts_at,e.capacity,u.full_name AS host_name FROM events e JOIN users u ON u.user_id=e.user_id ORDER BY e.starts_at DESC LIMIT 100');
+    return json(res, 200, { events: events.map(item => ({ ...item, event_id: Number(item.event_id), user_id: Number(item.user_id), capacity: Number(item.capacity) })) });
+  }
+
+  if (method === 'DELETE' && /^admin\/posts\/\d+$/.test(route)) {
+    requireAdmin(me);
+    const postId = Number(parts[2]);
+    if (!await one('SELECT post_id FROM posts WHERE post_id=?', postId)) fail(404, 'Post not found.');
+    await run('DELETE FROM posts WHERE post_id=?', postId);
+    return json(res, 200, { ok: true });
+  }
+
+  if (method === 'DELETE' && /^admin\/events\/\d+$/.test(route)) {
+    requireAdmin(me);
+    const eventId = Number(parts[2]);
+    if (!await one('SELECT event_id FROM events WHERE event_id=?', eventId)) fail(404, 'Event not found.');
+    await run('DELETE FROM events WHERE event_id=?', eventId);
+    return json(res, 200, { ok: true });
+  }
+
   if (method === 'GET' && route === 'events') {
     const kind = url.searchParams.get('kind') || 'event';
     if (!['event', 'study'].includes(kind)) fail(400, 'Choose events or study sessions.');
@@ -455,10 +551,12 @@ async function api(req, res, url) {
 
   if (/^events\/\d+\/rsvp$/.test(route) && method === 'POST') {
     const id = Number(parts[1]);
-    const event = await one('SELECT event_id,starts_at FROM events WHERE event_id=?', id);
+    const event = await one('SELECT event_id,user_id,starts_at FROM events WHERE event_id=?', id);
     if (!event) fail(404, 'Event not found.');
     if (Date.parse(event.starts_at) <= Date.now()) fail(409, 'This session has already started.');
+    const existing = await one('SELECT rsvp_id FROM event_rsvps WHERE event_id=? AND user_id=?', id, me.user_id);
     await run('INSERT OR IGNORE INTO event_rsvps(event_id,user_id,created_at) VALUES(?,?,?)', id, me.user_id, new Date().toISOString());
+    if (!existing) await createNotification(event.user_id, me.user_id, 'rsvp', null, id);
     return json(res, 200, { event: await eventShape(await one('SELECT e.*,u.full_name AS host_name FROM events e JOIN users u ON u.user_id=e.user_id WHERE e.event_id=?', id), me.user_id) });
   }
 
@@ -514,6 +612,28 @@ async function api(req, res, url) {
       (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.post_id) AS comment_count
       FROM posts p JOIN users u USING(user_id) ORDER BY p.created_at DESC LIMIT 60`);
     return json(res, 200, { posts: await Promise.all(rows.map((post) => postShape(post, me.user_id))) });
+  }
+
+  if (/^posts\/\d+\/report$/.test(route) && method === 'POST') {
+    const postId = Number(parts[1]);
+    const post = await one('SELECT user_id FROM posts WHERE post_id=?', postId);
+    if (!post) fail(404, 'Post not found.');
+    if (Number(post.user_id) === Number(me.user_id)) fail(400, 'You cannot report your own post.');
+    const b = await body(req);
+    const reason = text(b.reason, 'Reason', 250, { optional: true });
+    await run("INSERT OR IGNORE INTO post_reports(post_id,reporter_id,reason,status,created_at) VALUES(?,?,?,'open',?)", postId, me.user_id, reason, new Date().toISOString());
+    return json(res, 201, { ok: true });
+  }
+
+  if (/^posts\/\d+$/.test(route) && method === 'GET') {
+    const postId = Number(parts[1]);
+    const post = await one(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
+      (p.image_data <> '') AS has_image,p.image_alt,
+      (SELECT COUNT(*) FROM likes l WHERE l.post_id=p.post_id) AS like_count,
+      (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.post_id) AS comment_count
+      FROM posts p JOIN users u ON u.user_id=p.user_id WHERE p.post_id=?`, postId);
+    if (!post) fail(404, 'Post not found.');
+    return json(res, 200, { post: await postShape(post, me.user_id) });
   }
 
   if (method === 'POST' && route === 'posts') {
@@ -577,8 +697,11 @@ async function api(req, res, url) {
 
   if (/^posts\/\d+\/likes$/.test(route) && method === 'POST') {
     const id = Number(parts[1]);
-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
+    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
+    if (!post) fail(404, 'Post not found.');
+    const existing = await one('SELECT like_id FROM likes WHERE post_id=? AND user_id=?', id, me.user_id);
     await run('INSERT OR IGNORE INTO likes(post_id,user_id,created_at) VALUES(?,?,?)', id, me.user_id, new Date().toISOString());
+    if (!existing) await createNotification(post.user_id, me.user_id, 'like', id);
     return json(res, 200, { liked: true });
   }
 
@@ -601,8 +724,10 @@ async function api(req, res, url) {
     const id = Number(parts[1]);
     const b = await body(req);
     const content = text(b.content, 'Comment', 500);
-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
+    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
+    if (!post) fail(404, 'Post not found.');
     await run('INSERT INTO comments(post_id,user_id,content,created_at) VALUES(?,?,?,?)', id, me.user_id, content, new Date().toISOString());
+    await createNotification(post.user_id, me.user_id, 'comment', id);
     return json(res, 201, { ok: true });
   }
 
@@ -634,7 +759,9 @@ async function api(req, res, url) {
     const id = Number(parts[1]);
     if (id === me.user_id) fail(400, 'You cannot follow yourself.');
     if (!await one('SELECT user_id FROM users WHERE user_id=?', id)) fail(404, 'Student not found.');
+    const existing = await one('SELECT follow_id FROM follows WHERE follower_id=? AND following_id=?', me.user_id, id);
     await run('INSERT OR IGNORE INTO follows(follower_id,following_id,created_at) VALUES(?,?,?)', me.user_id, id, new Date().toISOString());
+    if (!existing) await createNotification(id, me.user_id, 'follow');
     return json(res, 200, { following: true });
   }
   if (/^users\/\d+\/follow$/.test(route) && method === 'DELETE') {
@@ -686,85 +813,3 @@ if (require.main === module) {
 }
 
 module.exports = { handleApi, ensureSchema, server };
-  if (method === 'GET' && route === 'notifications') {
-    const unread = await one('SELECT COUNT(*) AS count FROM notifications WHERE recipient_id=? AND read_at IS NULL', me.user_id);
-    if (url.searchParams.get('summary') === '1') return json(res, 200, { unread_count: Number(unread.count), notifications: [] });
-    const rows = await q('SELECT n.notification_id,n.actor_id,n.kind,n.post_id,n.event_id,n.created_at,n.read_at,u.full_name AS actor_name,p.content AS post_content,e.title AS event_title,e.kind AS event_kind FROM notifications n JOIN users u ON u.user_id=n.actor_id LEFT JOIN posts p ON p.post_id=n.post_id LEFT JOIN events e ON e.event_id=n.event_id WHERE n.recipient_id=? ORDER BY n.created_at DESC LIMIT 60', me.user_id);
-    return json(res, 200, { unread_count: Number(unread.count), notifications: rows.map((row) => ({ ...row, notification_id: Number(row.notification_id), post_id: row.post_id == null ? null : Number(row.post_id), event_id: row.event_id == null ? null : Number(row.event_id) })) });
-  }
-
-  if (method === 'POST' && route === 'notifications/read-all') {
-    await run('UPDATE notifications SET read_at=? WHERE recipient_id=? AND read_at IS NULL', new Date().toISOString(), me.user_id);
-    return json(res, 200, { ok: true });
-  }
-
-  if (/^notifications\/\d+\/read$/.test(route) && method === 'POST') {
-    const id = Number(parts[1]);
-    await run('UPDATE notifications SET read_at=? WHERE notification_id=? AND recipient_id=? AND read_at IS NULL', new Date().toISOString(), id, me.user_id);
-    return json(res, 200, { ok: true });
-  }
-
-  if (method === 'GET' && route === 'admin/overview') {
-    requireAdmin(me);
-    const [users, posts, events, reports] = await Promise.all([
-      one('SELECT COUNT(*) AS count FROM users'),
-      one('SELECT COUNT(*) AS count FROM posts'),
-      one('SELECT COUNT(*) AS count FROM events'),
-      one("SELECT COUNT(*) AS count FROM post_reports WHERE status='open'"),
-    ]);
-    return json(res, 200, { users: Number(users.count), posts: Number(posts.count), events: Number(events.count), open_reports: Number(reports.count) });
-  }
-
-  if (method === 'GET' && route === 'admin/users') {
-    requireAdmin(me);
-    const search = '%' + String(url.searchParams.get('q') || '').trim().slice(0, 100) + '%';
-    const users = await q('SELECT user_id,full_name,email,major,faculty,role,created_at FROM users WHERE full_name LIKE ? OR email LIKE ? OR major LIKE ? ORDER BY full_name LIMIT 100', search, search, search);
-    return json(res, 200, { users: users.map((user) => ({ ...user, user_id: Number(user.user_id) })) });
-  }
-
-  if (method === 'GET' && route === 'admin/reports') {
-    requireAdmin(me);
-    const reports = await q('SELECT r.report_id,r.post_id,r.reason,r.status,r.created_at,p.content AS post_content,p.user_id AS post_author_id,author.full_name AS post_author,reporter.full_name AS reporter_name FROM post_reports r JOIN posts p ON p.post_id=r.post_id JOIN users author ON author.user_id=p.user_id JOIN users reporter ON reporter.user_id=r.reporter_id WHERE r.status=\'open\' ORDER BY r.created_at DESC LIMIT 100');
-    return json(res, 200, { reports: reports.map((report) => ({ ...report, report_id: Number(report.report_id), post_id: Number(report.post_id), post_author_id: Number(report.post_author_id) })) });
-  }
-
-  if (method === 'POST' && /^admin\/reports\/\d+\/resolve$/.test(route)) {
-    requireAdmin(me);
-    const id = Number(parts[2]);
-    await run("UPDATE post_reports SET status='resolved',resolved_at=? WHERE report_id=? AND status='open'", new Date().toISOString(), id);
-    return json(res, 200, { ok: true });
-  }
-
-  if (method === 'GET' && route === 'admin/events') {
-    requireAdmin(me);
-    const events = await q('SELECT e.event_id,e.user_id,e.kind,e.title,e.location,e.starts_at,e.capacity,u.full_name AS host_name FROM events e JOIN users u ON u.user_id=e.user_id ORDER BY e.starts_at DESC LIMIT 100');
-    return json(res, 200, { events: events.map((event) => ({ ...event, event_id: Number(event.event_id), user_id: Number(event.user_id), capacity: Number(event.capacity) })) });
-  }
-
-  if (method === 'DELETE' && /^admin\/posts\/\d+$/.test(route)) {
-    requireAdmin(me);
-    const id = Number(parts[2]);
-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
-    await run('DELETE FROM posts WHERE post_id=?', id);
-    return json(res, 200, { ok: true });
-  }
-
-  if (method === 'DELETE' && /^admin\/events\/\d+$/.test(route)) {
-    requireAdmin(me);
-    const id = Number(parts[2]);
-    if (!await one('SELECT event_id FROM events WHERE event_id=?', id)) fail(404, 'Event not found.');
-    await run('DELETE FROM events WHERE event_id=?', id);
-    return json(res, 200, { ok: true });
-  }
-
-  if (/^posts\/\d+\/report$/.test(route) && method === 'POST') {
-    const id = Number(parts[1]);
-    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
-    if (!post) fail(404, 'Post not found.');
-    if (Number(post.user_id) === Number(me.user_id)) fail(400, 'You cannot report your own post.');
-    const b = await body(req);
-    const reason = text(b.reason, 'Reason', 250, { optional: true });
-    await run('INSERT OR IGNORE INTO post_reports(post_id,reporter_id,reason,created_at) VALUES(?,?,?,?)', id, me.user_id, reason, new Date().toISOString());
-    return json(res, 201, { reported: true });
-  }
-
