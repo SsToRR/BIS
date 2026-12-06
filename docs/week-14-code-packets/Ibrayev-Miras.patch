@@ -1,0 +1,26 @@
+diff --git a/app.js b/app.js
+index d942618..f4ddb45 100644
+--- a/app.js
++++ b/app.js
+@@ -353 +384,2 @@ function eventCard(item) {
+-  return `<article class="event-card panel"><div class="event-card-top"><span class="event-kind">${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))}</span><span class="event-capacity">${Number(item.attendee_count)}/${Number(item.capacity)} ${esc(tr('attendees'))}</span></div><h2>${esc(item.title)}</h2><p class="event-description">${esc(item.description || '')}</p><div class="event-details"><span>◷ ${esc(start)}</span><span>⌖ ${esc(item.location)}</span><span>${esc(tr('host'))}: ${esc(item.host_name)}</span>${Number(item.waitlist_count) ? `<span>◌ ${Number(item.waitlist_count)} ${esc(tr('waitingList'))}</span>` : ''}</div>${participantNames ? `<p class="event-participants"><b>${esc(tr('attendees'))}:</b> ${participantNames}${Number(item.attendee_count) > item.attendees.length ? ` +${Number(item.attendee_count) - item.attendees.length}` : ''}</p>` : ''}<div class="event-card-actions">${joined === 'waitlisted' ? `<span class="waitlist-position">${esc(tr('onWaitlist', { position: item.my_waitlist_position }))}</span>` : ''}<button class="button ${joined ? 'secondary' : ''} small" data-action="event-rsvp" data-id="${item.event_id}" data-joined="${joined || ''}">${esc(buttonLabel)}</button>${Number(item.user_id) === Number(state.user.user_id) ? `<button class="button ghost small" data-action="delete-event" data-id="${item.event_id}">Cancel event</button>` : ''}</div></article>`;
++  const mayCancel = Number(item.user_id) === Number(state.user.user_id) || state.user.role === 'admin';
++  return `<article class="event-card panel"><div class="event-card-top"><span class="event-kind">${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))}</span><span class="event-capacity">${Number(item.attendee_count)}/${Number(item.capacity)} ${esc(tr('attendees'))}</span></div><h2>${esc(item.title)}</h2><p class="event-description">${esc(item.description || '')}</p><div class="event-details"><span>◷ ${esc(start)}</span><span>⌖ ${esc(item.location)}</span><span>${esc(tr('host'))}: ${esc(item.host_name)}</span>${Number(item.waitlist_count) ? `<span>◌ ${Number(item.waitlist_count)} ${esc(tr('waitingList'))}</span>` : ''}</div>${participantNames ? `<p class="event-participants"><b>${esc(tr('attendees'))}:</b> ${participantNames}${Number(item.attendee_count) > item.attendees.length ? ` +${Number(item.attendee_count) - item.attendees.length}` : ''}</p>` : ''}<div class="event-card-actions">${joined === 'waitlisted' ? `<span class="waitlist-position">${esc(tr('onWaitlist', { position: item.my_waitlist_position }))}</span>` : ''}<button class="button ${joined ? 'secondary' : ''} small" data-action="event-rsvp" data-id="${item.event_id}" data-joined="${joined || ''}">${esc(buttonLabel)}</button>${mayCancel ? `<button class="button ghost small" data-action="delete-event" data-id="${item.event_id}">${esc(tr(item.kind === 'study' ? 'cancelStudy' : 'cancelEvent'))}</button>` : ''}</div></article>`;
+@@ -486 +624 @@ app.addEventListener('click', async event => {
+-      if (confirm('Cancel this event and remove all RSVPs?')) {
++      if (confirm(tr('confirmCancelEvent'))) {
+@@ -523 +695,6 @@ app.addEventListener('click', async event => {
+-    if (action === 'delete-post' && confirm(tr('deleteConfirm'))) { await api('posts/' + button.dataset.id, { method: 'DELETE' }); await refresh(); toast(tr('postDeleted')); }
++    if (action === 'delete-post' && confirm(tr('deleteConfirm'))) {
++      await api('posts/' + button.dataset.id, { method: 'DELETE' });
++      if (state.route === 'post') { state.singlePost = null; go('feed'); }
++      else await refresh();
++      toast(tr('postDeleted'));
++    }
+diff --git a/server.js b/server.js
+index e8ae15c..2efd11b 100644
+--- a/server.js
++++ b/server.js
+@@ -385 +488 @@ async function api(req, res, url) {
+-    if (Number(event.user_id) !== Number(me.user_id)) fail(403, 'Only the event host can cancel it.');
++    if (Number(event.user_id) !== Number(me.user_id) && me.role !== 'admin') fail(403, 'Only the event host can cancel it.');

@@ -5,7 +5,9 @@ const dbFile = process.env.DB_FILE || path.join(__dirname, 'student-network.sqli
 const db = new DatabaseSync(dbFile);
 db.exec('PRAGMA foreign_keys = ON;');
 db.exec(require('node:fs').readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
-db.prepare("UPDATE users SET role='admin' WHERE role<>'admin'").run();
+const demoAdminSetting = String(process.env.ADMIN_EMAILS || '').trim() || 'casey@student.local';
+const demoAdminEmails = new Set(demoAdminSetting.split(',').map(email => email.trim().toLowerCase()).filter(Boolean));
+db.prepare("UPDATE users SET role='student'").run();
 const run = (sql,...args)=>db.prepare(sql).run(...args);
 const one = (sql,...args)=>db.prepare(sql).get(...args);
 const now = new Date().toISOString();
@@ -21,8 +23,10 @@ for (const [full_name,email,major,faculty,bio] of accounts) {
   if (one('SELECT user_id FROM users WHERE email=?',email)) continue;
   const salt=crypto.randomBytes(16).toString('hex');
   const hash=crypto.scryptSync(demoPassword,salt,64).toString('hex');
-  run('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?)',full_name,email,`${salt}:${hash}`,major,faculty,bio,'admin',now);
+  run('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?)',full_name,email,`${salt}:${hash}`,major,faculty,bio,demoAdminEmails.has(email) ? 'admin' : 'student',now);
 }
+for (const email of demoAdminEmails) run("UPDATE users SET role='admin' WHERE lower(email)=?", email);
+run('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)', 'roles_initialized', '1');
 if (one('SELECT COUNT(*) AS n FROM posts').n===0) {
   const users=Object.fromEntries(accounts.map(([,email])=>[email,one('SELECT user_id FROM users WHERE email=?',email).user_id]));
   const post1=Number(run('INSERT INTO posts(user_id,content,created_at,updated_at) VALUES(?,?,?,?)',users['jordan@student.local'],'Anyone up for a quiet study session in the library this afternoon? I have extra notes for the database lecture.',now,now).lastInsertRowid);
@@ -32,5 +36,5 @@ if (one('SELECT COUNT(*) AS n FROM posts').n===0) {
   for(const [userId,postId] of [[users['casey@student.local'],post1],[users['riley@student.local'],post1],[users['casey@student.local'],post2]]) run('INSERT OR IGNORE INTO likes(post_id,user_id,created_at) VALUES(?,?,?)',postId,userId,now);
   for(const [follower,following] of [[users['casey@student.local'],users['jordan@student.local']],[users['casey@student.local'],users['taylor@student.local']],[users['jordan@student.local'],users['casey@student.local']],[users['riley@student.local'],users['taylor@student.local']]]) run('INSERT OR IGNORE INTO follows(follower_id,following_id,created_at) VALUES(?,?,?)',follower,following,now);
 }
-console.log(`Demo data is ready in ${dbFile}. Five fictional accounts use the local-only password: ${demoPassword}`);
+console.log(`Demo data is ready in ${dbFile}. Casey Morgan is the default admin; the other fictional accounts are students. All five use the local-only password: ${demoPassword}`);
 db.close();

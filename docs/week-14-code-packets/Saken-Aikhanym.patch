@@ -1,0 +1,91 @@
+diff --git a/app.js b/app.js
+index d942618..f4ddb45 100644
+--- a/app.js
++++ b/app.js
+@@ -24 +24,7 @@ const messages = {
+-    adminTitle: 'Campus capacity', adminSubtitle: 'Set the maximum number of student accounts allowed to register.', accountCapacity: 'Maximum student accounts', currentStudents: '{count} student accounts are registered.', saveCapacity: 'Save capacity', capacitySaved: 'Campus capacity updated.',
++    adminTitle: 'Admin panel', adminSubtitle: 'Manage campus membership, content, events, and account capacity.', accountCapacity: 'Maximum student accounts', currentStudents: '{count} student accounts are registered.', saveCapacity: 'Save capacity', capacitySaved: 'Campus capacity updated.',
++    theme: 'Theme', darkTheme: 'Dark mode', lightTheme: 'Light mode', notifications: 'Notifications', noNotifications: 'No notifications yet', noNotificationsBody: 'Likes, comments, follows, and study RSVPs will appear here.', markAllRead: 'Mark all as read',
++    notificationLike: '{name} liked your post.', notificationComment: '{name} commented on your post.', notificationFollow: '{name} followed you.', notificationRsvp: '{name} joined your event or study session.',
++    addPhoto: 'Add a photo', photoDescription: 'Photo description', removePhoto: 'Remove current photo', photoTooLarge: 'Choose an image smaller than 1.4 MB.', photoType: 'Choose a PNG, JPEG, or WebP image.',
++    reportPost: 'Report post', reportConfirm: 'Send this post to the campus admin team for review?', reportSent: 'Post sent for review.', reportPostAction: 'Remove post', resolveReport: 'Resolve report', reportQueue: 'Open post reports', reportEmpty: 'No open post reports',
++    adminOverview: 'Campus overview', adminUsers: 'Members', adminEvents: 'Events and study sessions', adminPosts: 'Reported posts', adminUserCount: 'Members', adminPostCount: 'Posts', adminEventCount: 'Events and sessions', adminReportCount: 'Open reports', adminSearch: 'Search members by name, email, or major', adminNoUsers: 'No members match this search.', adminNoEvents: 'No campus events or study sessions to manage.',
++    cancelEvent: 'Cancel event', cancelStudy: 'Cancel session', adminRemoveEvent: 'Remove', postDetailTitle: 'Post', postDetailSubtitle: 'Shared with your campus community.', confirmCancelEvent: 'Cancel this event or study session and remove all RSVPs?',
+@@ -60 +66,7 @@ Object.assign(messages.kk, {
+-  adminTitle: 'Кампус сыйымдылығы', adminSubtitle: 'Тіркеле алатын студент аккаунттарының ең көп санын белгілеңіз.', accountCapacity: 'Студент аккаунттарының шегі', currentStudents: 'Тіркелген студент аккаунттары: {count}.', saveCapacity: 'Шекті сақтау', capacitySaved: 'Кампус шегі жаңартылды.',
++  adminTitle: 'Әкімші панелі', adminSubtitle: 'Кампус мүшелерін, жазбаларды, іс-шараларды және аккаунт шегін басқарыңыз.', accountCapacity: 'Студент аккаунттарының ең көп саны', currentStudents: 'Тіркелген аккаунттар: {count}.', saveCapacity: 'Шекті сақтау', capacitySaved: 'Кампус шегі жаңартылды.',
++  adminNav: 'Әкімші панелі', theme: 'Тақырып', darkTheme: 'Қараңғы режим', lightTheme: 'Жарық режим', notifications: 'Хабарландырулар', noNotifications: 'Әзірге хабарландыру жоқ', noNotificationsBody: 'Ұнатулар, пікірлер, жазылымдар және оқу кездесуіне тіркелулер осында көрінеді.', markAllRead: 'Барлығын оқылды деп белгілеу',
++  notificationLike: '{name} жазбаңызды ұнатты.', notificationComment: '{name} жазбаңызға пікір қалдырды.', notificationFollow: '{name} сізге жазылды.', notificationRsvp: '{name} іс-шараңызға не оқу кездесуіңізге қосылды.',
++  addPhoto: 'Фото қосу', photoDescription: 'Фото сипаттамасы', removePhoto: 'Ағымдағы фотосуретті жою', photoTooLarge: 'Өлшемі 1,4 МБ-тан аз сурет таңдаңыз.', photoType: 'PNG, JPEG немесе WebP суретін таңдаңыз.',
++  reportPost: 'Жазбаға шағымдану', reportConfirm: 'Бұл жазбаны әкімші тобына тексеруге жібересіз бе?', reportSent: 'Жазба тексеруге жіберілді.', reportPostAction: 'Жазбаны жою', resolveReport: 'Шағымды шешу', reportQueue: 'Ашық шағымдар', reportEmpty: 'Ашық шағым жоқ',
++  adminOverview: 'Кампус туралы мәлімет', adminUsers: 'Мүшелер', adminEvents: 'Іс-шаралар мен оқу кездесулері', adminUserCount: 'Мүшелер', adminPostCount: 'Жазбалар', adminEventCount: 'Іс-шаралар мен кездесулер', adminReportCount: 'Ашық шағымдар', adminSearch: 'Аты, пошта немесе мамандық бойынша іздеу', adminNoUsers: 'Сәйкес мүшелер табылмады.', adminNoEvents: 'Басқарылатын іс-шаралар немесе оқу кездесулері жоқ.',
++  cancelEvent: 'Іс-шарадан бас тарту', cancelStudy: 'Кездесуден бас тарту', adminRemoveEvent: 'Жою', postDetailTitle: 'Жазба', postDetailSubtitle: 'Кампус қауымдастығымен бөлісілген.', confirmCancelEvent: 'Бұл іс-шараны не оқу кездесуін тоқтатып, барлық тіркелуді жоясыз ба?',
+@@ -67 +79,7 @@ Object.assign(messages.ru, {
+-  adminTitle: 'Вместимость кампуса', adminSubtitle: 'Установите максимальное число аккаунтов студентов.', accountCapacity: 'Максимум аккаунтов студентов', currentStudents: 'Зарегистрировано аккаунтов: {count}.', saveCapacity: 'Сохранить лимит', capacitySaved: 'Лимит кампуса обновлён.',
++  adminTitle: 'Панель администратора', adminSubtitle: 'Управляйте участниками кампуса, постами, событиями и лимитом аккаунтов.', accountCapacity: 'Максимум аккаунтов студентов', currentStudents: 'Зарегистрировано аккаунтов: {count}.', saveCapacity: 'Сохранить лимит', capacitySaved: 'Лимит кампуса обновлён.',
++  adminNav: 'Панель администратора', theme: 'Тема', darkTheme: 'Тёмная тема', lightTheme: 'Светлая тема', notifications: 'Уведомления', noNotifications: 'Уведомлений пока нет', noNotificationsBody: 'Здесь появятся отметки «Нравится», комментарии, подписки и записи на встречи.', markAllRead: 'Отметить всё прочитанным',
++  notificationLike: '{name} оценил(а) ваш пост.', notificationComment: '{name} прокомментировал(а) ваш пост.', notificationFollow: '{name} подписался(-ась) на вас.', notificationRsvp: '{name} записался(-ась) на событие или учебную встречу.',
++  addPhoto: 'Добавить фото', photoDescription: 'Описание фото', removePhoto: 'Удалить текущее фото', photoTooLarge: 'Выберите изображение размером меньше 1,4 МБ.', photoType: 'Выберите изображение PNG, JPEG или WebP.',
++  reportPost: 'Пожаловаться на пост', reportConfirm: 'Отправить этот пост администраторам на проверку?', reportSent: 'Пост отправлен на проверку.', reportPostAction: 'Удалить пост', resolveReport: 'Закрыть жалобу', reportQueue: 'Открытые жалобы', reportEmpty: 'Открытых жалоб нет',
++  adminOverview: 'Обзор кампуса', adminUsers: 'Участники', adminEvents: 'События и учебные встречи', adminUserCount: 'Участники', adminPostCount: 'Посты', adminEventCount: 'События и встречи', adminReportCount: 'Открытые жалобы', adminSearch: 'Поиск по имени, почте или специальности', adminNoUsers: 'Участники не найдены.', adminNoEvents: 'Нет событий или учебных встреч для управления.',
++  cancelEvent: 'Отменить событие', cancelStudy: 'Отменить встречу', adminRemoveEvent: 'Удалить', postDetailTitle: 'Пост', postDetailSubtitle: 'Опубликован в сообществе кампуса.', confirmCancelEvent: 'Отменить событие или встречу и удалить все записи?',
+@@ -95 +114,2 @@ const state = {
+-  connectionTab: 'following', meta: { session_days: 30, max_users: 500 }, events: [], adminSettings: null,
++  connectionTab: 'following', meta: { session_days: 30, max_users: 500 }, events: [], adminSettings: null, adminData: null, adminSearch: '',
++  notifications: [], notificationUnread: 0, theme: storedTheme === 'dark' ? 'dark' : 'light', singlePost: null,
+@@ -240 +269 @@ function go(route, id = null) {
+-  history.pushState({ route, id }, '', route === 'profile' ? `#profile/${id}` : `#${route}`);
++  history.pushState({ route, id }, '', route === 'profile' || route === 'post' ? `#${route}/${id}` : `#${route}`);
+@@ -265,0 +295 @@ function shell(content) {
++  const notificationBadge = state.notificationUnread ? `<span class="notification-count" data-notification-count>${state.notificationUnread > 99 ? '99+' : state.notificationUnread}</span>` : '<span class="notification-count" data-notification-count hidden></span>';
+@@ -385,0 +441,6 @@ function render() {
++function updateNotificationBadges() {
++  for (const badge of document.querySelectorAll('[data-notification-count]')) {
++    badge.hidden = !state.notificationUnread;
++    badge.textContent = state.notificationUnread > 99 ? '99+' : String(state.notificationUnread || '');
++  }
++}
+@@ -388 +449,3 @@ async function loadSidebar() {
+-    const [connections, result] = await Promise.all([api('connections'), api('users')]);
++    const [connections, result, notifications] = await Promise.all([api('connections'), api('users'), api('notifications?summary=1')]);
++    state.notificationUnread = notifications.unread_count;
++    updateNotificationBadges();
+diff --git a/server.js b/server.js
+index e8ae15c..2efd11b 100644
+--- a/server.js
++++ b/server.js
+@@ -368 +469 @@ async function api(req, res, url) {
+-    const event = await one('SELECT event_id,starts_at FROM events WHERE event_id=?', id);
++    const event = await one('SELECT event_id,user_id,starts_at FROM events WHERE event_id=?', id);
+@@ -370,0 +472 @@ async function api(req, res, url) {
++    const existing = await one('SELECT rsvp_id FROM event_rsvps WHERE event_id=? AND user_id=?', id, me.user_id);
+@@ -371,0 +474 @@ async function api(req, res, url) {
++    if (!existing) await createNotification(event.user_id, me.user_id, 'rsvp', null, id);
+@@ -425,0 +548,10 @@ async function api(req, res, url) {
++  if (/^posts\/\d+$/.test(route) && method === 'GET') {
++    const id = Number(parts[1]);
++    const post = await one(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
++      (SELECT COUNT(*) FROM likes l WHERE l.post_id=p.post_id) AS like_count,
++      (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.post_id) AS comment_count
++      FROM posts p JOIN users u USING(user_id) WHERE p.post_id=?`, id);
++    if (!post) fail(404, 'Post not found.');
++    return json(res, 200, { post: await postShape(post, me.user_id) });
++  }
++
+@@ -455 +609,3 @@ async function api(req, res, url) {
+-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
++    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
++    if (!post) fail(404, 'Post not found.');
++    const existing = await one('SELECT like_id FROM likes WHERE post_id=? AND user_id=?', id, me.user_id);
+@@ -456,0 +613 @@ async function api(req, res, url) {
++    if (!existing) await createNotification(post.user_id, me.user_id, 'like', id);
+@@ -479 +636,2 @@ async function api(req, res, url) {
+-    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
++    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
++    if (!post) fail(404, 'Post not found.');
+@@ -480,0 +639 @@ async function api(req, res, url) {
++    await createNotification(post.user_id, me.user_id, 'comment', id);
+@@ -510,0 +670 @@ async function api(req, res, url) {
++    const existing = await one('SELECT follow_id FROM follows WHERE follower_id=? AND following_id=?', me.user_id, id);
+@@ -511,0 +672 @@ async function api(req, res, url) {
++    if (!existing) await createNotification(id, me.user_id, 'follow');

@@ -23,10 +23,11 @@ Campus is a small student community where people can share campus updates, meet 
 | --- | --- | --- |
 | FR-01 | A visitor can register with a name, major, university email, and password, or sign in to an existing account. | The form posts to `/api/auth/register` or `/api/auth/login`; the server validates input and returns a session cookie. |
 | FR-02 | A signed-in student can publish, edit, and delete their own posts, and can like or comment on posts. | The feed shows owner controls only to the author; server ownership checks remain authoritative. |
-| FR-03 | A student can search for other students, open a profile, follow/unfollow, and view their connections. | Search, profile, follow, and connections routes use the current authenticated API. |
+| FR-03 | A student can search across students, posts, and upcoming events, open profiles, follow/unfollow, and view connections. | `GET /api/search` returns the three data types; profile, follow, and connections routes use the authenticated API. |
 | FR-04 | A student can save or unsave any visible post and revisit saved posts in a private list. Saved state is unique per student/post and persists between sessions. | `POST`/`DELETE /api/posts/:id/bookmark`; `GET /api/bookmarks`; unique database constraint and user-scoped query. |
 | FR-05 | A successful sign-in remains valid for 30 days by default. | Session row expiry and HttpOnly cookie use the same duration; `SESSION_DAYS` can change it from 1 to 365. |
-| FR-06 | Registration stops at a campus account limit of 500 by default and returns a clear conflict response when full. Every signed-in account can change the persistent limit. | `MAX_USERS` seeds the initial setting; `PUT /api/admin/settings` is available to every signed-in account. Existing roles are promoted during schema initialization, and new accounts are created as administrators. |
+| FR-06 | Registration stops at a campus account limit of 500 by default and returns a clear conflict response when full. Administrators alone can change the persistent limit. | `MAX_USERS` seeds the initial setting; `PUT /api/admin/settings` is protected by `requireAdmin`. New registrations default to the `student` role. |
+| FR-13 | An administrator can create, read, update the role of, and delete member accounts. Non-admins cannot access member management. | `POST`, `GET`, `PUT`, and `DELETE /api/admin/users` routes enforce `requireAdmin`; the final administrator cannot be demoted or deleted. |
 | FR-07 | Core interface content is available in English, Kazakh, and Russian. Students can choose a post's source and target language from those options; the target defaults to the interface language. | Translation requires an explicit source language, lets students choose the target, shows the target and external-service disclosure, keeps the original visible, provides inline progress/errors, and caches the result for the current tab. |
 | FR-08 | Students can create campus events with a future start time, place, and seat capacity. Each student can RSVP once. | `POST /api/events`, `POST`/`DELETE /api/events/:id/rsvp`, unique `(event_id, user_id)` in `event_rsvps`, and the Events page. |
 | FR-09 | A full event accepts additional sign-ups in a FIFO waitlist and moves the next student into an open seat when an RSVP is cancelled. | RSVP order is stored by `rsvp_id`; displayed attendance and waitlist positions derive from that order and capacity. |
@@ -53,7 +54,7 @@ Campus is a small student community where people can share campus updates, meet 
 - Use parameterized SQL and enforce post ownership on the server.
 - Store saved posts in `bookmarks(user_id, post_id, created_at)`. Add a unique `(user_id, post_id)` constraint and foreign keys with cascade deletion.
 - Store events and study sessions in `events`; store sign-ups in `event_rsvps` with a unique event/user pair and queue order. Use the same schema in SQLite and Postgres.
-- Store the adjustable campus account limit in `app_settings`; every signed-in account has the persisted `admin` role and can change it.
+- Store the adjustable campus account limit in `app_settings`; only users with the persisted `admin` role can change it. Configure initial admins through `ADMIN_EMAILS` and let admins manage member roles in the protected panel.
 - Send post text and language pair to MyMemory through the authenticated server route only after the student chooses source and target languages and presses Translate. The target selector defaults to the current interface language. Disclose the external service, keep each request below the documented segment limit, and send one paragraph at a time.
 - Return only the signed-in student's saved posts from `/api/bookmarks`; never return another student's bookmark list.
 - Return public configuration through `/api/meta`: `session_days` and `max_users`.
@@ -87,5 +88,5 @@ Invalid environment values fall back to the defaults. For a local demonstration,
 6. Show the registration form's 30-day session and 500-account policy.
 7. Create an event with one seat, register a second account, and show the waiting-list position and automatic promotion after an RSVP is cancelled.
 8. Open Study together, create a co-working session, start the focus timer, and change the accessibility preferences.
-9. Open Admin settings to show the persistent account limit. Every registered account can access this page and change the limit.
+9. Sign in as an administrator to show the protected Admin panel, member role controls, and persistent account limit. Sign in as a student to show that the panel is unavailable.
 10. Translate a post, choose source and target languages, and point out the provider disclosure.

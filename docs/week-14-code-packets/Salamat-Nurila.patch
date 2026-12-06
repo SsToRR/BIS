@@ -1,0 +1,193 @@
+diff --git a/app.js b/app.js
+index d942618..f4ddb45 100644
+--- a/app.js
++++ b/app.js
+@@ -210,0 +238,2 @@ function localizeServerError(message) {
++    'Photo must be a PNG, JPEG, or WebP image smaller than 1.4 MB.': 'photoTooLarge',
++    'Choose a PNG, JPEG, or WebP image.': 'photoType', 'The selected file does not match its image type.': 'photoType',
+@@ -284,0 +315 @@ function postCard(p){
++  const photo = p.has_image ? `<img class="post-image" src="/api/posts/${p.post_id}/image" alt="${esc(p.image_alt || `${p.full_name}'s post photo`)}">` : '';
+@@ -290 +321 @@ function postCard(p){
+-    ${editing ? `<form class="edit-post-form" data-post="${p.post_id}"><textarea name="content" maxlength="2000" required aria-label="${label('edit')}">${esc(p.content)}</textarea><div class="edit-post-controls"><button class="button ghost small" type="button" data-action="cancel-edit-post">${label('cancel')}</button><button class="button small">${label('saveChanges')}</button></div></form>` : `<div class="post-content">${esc(p.content)}</div>`}
++    ${editing ? `<form class="edit-post-form" data-post="${p.post_id}"><textarea name="content" maxlength="2000" required aria-label="${label('edit')}">${esc(p.content)}</textarea>${photo}<label class="photo-picker"><span>${esc(label('addPhoto'))}</span><input type="file" name="image_file" data-post-photo accept="image/png,image/jpeg,image/webp"></label><label class="photo-description-label">${esc(label('photoDescription'))}<input name="image_alt" maxlength="200" value="${esc(p.image_alt || '')}"></label>${p.has_image ? `<label class="remove-photo"><input type="checkbox" name="remove_image" data-remove-photo>${esc(label('removePhoto'))}</label>` : ''}<div class="photo-preview" data-photo-preview></div><div class="edit-post-controls"><button class="button ghost small" type="button" data-action="cancel-edit-post">${label('cancel')}</button><button class="button small">${label('saveChanges')}</button></div></form>` : `<div class="post-content">${esc(p.content)}</div>${photo}`}
+@@ -316 +347 @@ function feedPage() {
+-  return `${heading(tr('feedTitle'), tr('feedSubtitle'))}<form class="composer" id="post-form"><div class="compose-row">${avatar(state.user.full_name)}<textarea class="compose-input" name="content" maxlength="2000" placeholder="${esc(tr('composerPlaceholder'))}" aria-label="${esc(tr('composerPlaceholder'))}"></textarea></div><div class="compose-footer"><span class="hint">${esc(tr('composerHint'))}</span><button class="button small">${esc(tr('share'))}<span aria-hidden="true"> ↗</span></button></div></form><section class="feed">${state.posts.length ? state.posts.map(postCard).join('') : empty('✳', tr('emptyFeedTitle'), tr('emptyFeedBody'))}</section>`;
++  return `${heading(tr('feedTitle'), tr('feedSubtitle'))}<form class="composer" id="post-form"><div class="compose-row">${avatar(state.user.full_name)}<textarea class="compose-input" name="content" maxlength="2000" placeholder="${esc(tr('composerPlaceholder'))}" aria-label="${esc(tr('composerPlaceholder'))}"></textarea></div><div class="compose-media"><label class="photo-picker"><span>${esc(tr('addPhoto'))}</span><input type="file" name="image_file" data-post-photo accept="image/png,image/jpeg,image/webp"></label><label class="photo-description-label">${esc(tr('photoDescription'))}<input name="image_alt" maxlength="200" placeholder="Describe the photo for screen readers"></label></div><div class="photo-preview" data-photo-preview></div><div class="compose-footer"><span class="hint">${esc(tr('composerHint'))}</span><button class="button small">${esc(tr('share'))}<span aria-hidden="true"> ↗</span></button></div></form><section class="feed">${state.posts.length ? state.posts.map(postCard).join('') : empty('✳', tr('emptyFeedTitle'), tr('emptyFeedBody'))}</section>`;
+@@ -424,0 +511,40 @@ async function refresh() {
++async function imageFileData(file) {
++  if (!file || !file.size) return '';
++  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) throw new Error(tr('photoType'));
++  if (file.size > 1400000) throw new Error(tr('photoTooLarge'));
++  return new Promise((resolve, reject) => {
++    const reader = new FileReader();
++    reader.onload = () => resolve(String(reader.result || ''));
++    reader.onerror = () => reject(new Error(tr('errorGeneric')));
++    reader.readAsDataURL(file);
++  });
++}
++
++function previewSelectedPhoto(input) {
++  const form = input.closest('form');
++  const preview = form?.querySelector('[data-photo-preview]');
++  const file = input.files?.[0];
++  if (!preview) return;
++  preview.replaceChildren();
++  if (!file) return;
++  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
++    input.value = '';
++    toast(tr('photoType'), true);
++    return;
++  }
++  if (file.size > 1400000) {
++    input.value = '';
++    toast(tr('photoTooLarge'), true);
++    return;
++  }
++  const reader = new FileReader();
++  reader.onload = () => {
++    const image = document.createElement('img');
++    image.className = 'post-image photo-preview-image';
++    image.alt = '';
++    image.src = String(reader.result || '');
++    preview.replaceChildren(image);
++  };
++  reader.readAsDataURL(file);
++}
++
+@@ -443,0 +570,4 @@ app.addEventListener('change', event => {
++  if (event.target.matches('[data-post-photo]')) {
++    previewSelectedPhoto(event.target);
++    return;
++  }
+@@ -540 +717,2 @@ app.addEventListener('submit', async event => {
+-      await api('posts', { method: 'POST', body: JSON.stringify({ content: values.get('content') }) });
++      const imageData = await imageFileData(values.get('image_file'));
++      await api('posts', { method: 'POST', body: JSON.stringify({ content: values.get('content'), image_data: imageData, image_alt: values.get('image_alt') }) });
+@@ -546 +724,5 @@ app.addEventListener('submit', async event => {
+-      await api(`posts/${id}`, { method: 'PUT', body: JSON.stringify({ content: values.get('content') }) });
++      const update = { content: values.get('content') };
++      const imageData = await imageFileData(values.get('image_file'));
++      if (imageData) { update.image_data = imageData; update.image_alt = values.get('image_alt'); }
++      else if (values.get('remove_image') === 'on') update.remove_image = true;
++      await api(`posts/${id}`, { method: 'PUT', body: JSON.stringify(update) });
+diff --git a/server.js b/server.js
+index e8ae15c..2efd11b 100644
+--- a/server.js
++++ b/server.js
+@@ -17,0 +18,2 @@ const MAX_USERS = positiveSetting(process.env.MAX_USERS, 500, 1000000);
++const MAX_POST_IMAGE_BYTES = 1400000;
++const MAX_POST_BODY_LENGTH = 2000000;
+@@ -52,0 +55,2 @@ async function ensureSchema() {
++        await sql.query("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_data TEXT NOT NULL DEFAULT ''", []);
++        await sql.query("ALTER TABLE posts ADD COLUMN IF NOT EXISTS image_alt TEXT NOT NULL DEFAULT ''", []);
+@@ -57,0 +62,3 @@ async function ensureSchema() {
++        const postColumns = db.prepare('PRAGMA table_info(posts)').all().map((column) => column.name);
++        if (!postColumns.includes('image_data')) db.exec("ALTER TABLE posts ADD COLUMN image_data TEXT NOT NULL DEFAULT ''");
++        if (!postColumns.includes('image_alt')) db.exec("ALTER TABLE posts ADD COLUMN image_alt TEXT NOT NULL DEFAULT ''");
+@@ -107 +114 @@ function parseCookies(header = '') { return Object.fromEntries(header.split(';')
+-async function body(req) {
++async function body(req, maxLength = 20_000) {
+@@ -111 +118 @@ async function body(req) {
+-    if (raw.length > 20_000) fail(413, 'Request is too large.');
++    if (raw.length > maxLength) fail(413, 'Request is too large.');
+@@ -119 +126 @@ async function body(req) {
+-    if (raw.length > 20_000) fail(413, 'Request is too large.');
++    if (raw.length > maxLength) fail(413, 'Request is too large.');
+@@ -143,0 +151,21 @@ function text(value, field, max, { optional = false } = {}) {
++function validatePostImage(value) {
++  if (value == null || value === '') return '';
++  if (typeof value !== 'string' || value.length > 1900000) fail(413, 'Photo must be a PNG, JPEG, or WebP image smaller than 1.4 MB.');
++  const match = value.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
++  if (!match) fail(400, 'Choose a PNG, JPEG, or WebP image.');
++  const bytes = Buffer.from(match[2], 'base64');
++  if (!bytes.length || bytes.length > MAX_POST_IMAGE_BYTES || bytes.toString('base64') !== match[2]) {
++    fail(413, 'Photo must be a PNG, JPEG, or WebP image smaller than 1.4 MB.');
++  }
++  const isPng = match[1] === 'png' && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
++  const isJpeg = match[1] === 'jpeg' && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
++  const isWebp = match[1] === 'webp' && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
++  if (!isPng && !isJpeg && !isWebp) fail(400, 'The selected file does not match its image type.');
++  return value;
++}
++
++async function createNotification(recipientId, actorId, kind, postId = null, eventId = null) {
++  if (!recipientId || Number(recipientId) === Number(actorId)) return;
++  await run('INSERT INTO notifications(recipient_id,actor_id,kind,post_id,event_id,created_at) VALUES(?,?,?,?,?,?)', recipientId, actorId, kind, postId, eventId, new Date().toISOString());
++}
++
+@@ -239,0 +268,2 @@ async function postShape(row, viewerId) {
++    has_image: Boolean(row.has_image),
++    image_alt: row.image_alt || '',
+@@ -399 +502 @@ async function api(req, res, url) {
+-    const rows = await q(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
++    const rows = await q(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
+@@ -409 +512 @@ async function api(req, res, url) {
+-    const rows = await q(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
++    const rows = await q(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
+@@ -417,0 +521,19 @@ async function api(req, res, url) {
++  if (/^posts\/\d+\/image$/.test(route) && method === 'GET') {
++    const id = Number(parts[1]);
++    const post = await one('SELECT image_data FROM posts WHERE post_id=?', id);
++    if (!post || !post.image_data) fail(404, 'Post photo not found.');
++    const match = String(post.image_data).match(/^data:image\/(png|jpeg|webp);base64,(.+)$/);
++    if (!match) fail(404, 'Post photo not found.');
++    const image = Buffer.from(match[2], 'base64');
++    const headers = { 'Content-Type': 'image/' + match[1], 'Content-Length': image.length, 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' };
++    if (typeof res.writeHead === 'function') {
++      res.writeHead(200, headers);
++      res.end(image);
++    } else {
++      res.status(200);
++      for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
++      res.send(image);
++    }
++    return;
++  }
++
+@@ -419 +541 @@ async function api(req, res, url) {
+-    const rows = await q(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
++    const rows = await q(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
+@@ -427 +559 @@ async function api(req, res, url) {
+-    const b = await body(req);
++    const b = await body(req, MAX_POST_BODY_LENGTH);
+@@ -429 +561,3 @@ async function api(req, res, url) {
+-    const inserted = await one('INSERT INTO posts(user_id,content,created_at,updated_at) VALUES(?,?,?,?) RETURNING post_id', me.user_id, content, new Date().toISOString(), new Date().toISOString());
++    const imageData = validatePostImage(b.image_data);
++    const imageAlt = imageData ? text(b.image_alt, 'Photo description', 200, { optional: true }) : '';
++    const inserted = await one('INSERT INTO posts(user_id,content,image_data,image_alt,created_at,updated_at) VALUES(?,?,?,?,?,?) RETURNING post_id', me.user_id, content, imageData, imageAlt, new Date().toISOString(), new Date().toISOString());
+@@ -435 +569 @@ async function api(req, res, url) {
+-    const post = await one('SELECT user_id,created_at,updated_at FROM posts WHERE post_id=?', id);
++    const post = await one('SELECT user_id,image_data,image_alt,created_at,updated_at FROM posts WHERE post_id=?', id);
+@@ -437 +571 @@ async function api(req, res, url) {
+-    const b = await body(req);
++    const b = await body(req, MAX_POST_BODY_LENGTH);
+@@ -438,0 +573,9 @@ async function api(req, res, url) {
++    let imageData = post.image_data || '';
++    let imageAlt = post.image_alt || '';
++    if (Object.hasOwn(b, 'image_data')) {
++      imageData = validatePostImage(b.image_data);
++      imageAlt = imageData ? text(b.image_alt, 'Photo description', 200, { optional: true }) : '';
++    } else if (b.remove_image === true) {
++      imageData = '';
++      imageAlt = '';
++    }
+@@ -441 +584 @@ async function api(req, res, url) {
+-    await run('UPDATE posts SET content=?, updated_at=? WHERE post_id=?', content, updatedAt, id);
++    await run('UPDATE posts SET content=?,image_data=?,image_alt=?,updated_at=? WHERE post_id=?', content, imageData, imageAlt, updatedAt, id);
+@@ -488 +647 @@ async function api(req, res, url) {
+-    const rows = await q(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
++    const rows = await q(`SELECT p.post_id,p.user_id,p.content,CASE WHEN p.image_data <> '' THEN 1 ELSE 0 END AS has_image,p.image_alt,p.created_at,p.updated_at,u.full_name,u.major,
+diff --git a/database/schema.sql b/database/schema.sql
+index 98f1c0c..84d9ff2 100644
+--- a/database/schema.sql
++++ b/database/schema.sql
+@@ -15,0 +16,2 @@ CREATE TABLE IF NOT EXISTS posts (
++  image_data TEXT NOT NULL DEFAULT '',
++  image_alt TEXT NOT NULL DEFAULT '' CHECK(length(image_alt) <= 200),
+diff --git a/database/schema.postgres.sql b/database/schema.postgres.sql
+index 4a1cae2..0c6c904 100644
+--- a/database/schema.postgres.sql
++++ b/database/schema.postgres.sql
+@@ -15,0 +16,2 @@ CREATE TABLE IF NOT EXISTS posts (
++  image_data TEXT NOT NULL DEFAULT '',
++  image_alt TEXT NOT NULL DEFAULT '' CHECK(length(image_alt) <= 200),

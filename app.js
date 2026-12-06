@@ -111,6 +111,67 @@ Object.assign(messages.ru, {
   adminOverview: 'Обзор кампуса', adminUsers: 'Участники', adminEvents: 'События и учебные встречи', adminUserCount: 'Участники', adminPostCount: 'Посты', adminEventCount: 'События и встречи', adminReportCount: 'Открытые жалобы', adminSearch: 'Поиск по имени, почте или специальности', adminNoUsers: 'Участники не найдены.', adminNoEvents: 'Нет событий или учебных встреч для управления.',
   cancelEvent: 'Отменить событие', cancelStudy: 'Отменить учебную встречу', adminRemoveEvent: 'Удалить', postDetailTitle: 'Пост', postDetailSubtitle: 'Опубликован в сообществе кампуса.', confirmCancelEvent: 'Отменить событие или учебную встречу и удалить все записи?',
 });
+Object.assign(messages.en, {
+  discover: 'Search campus', discoverTitle: 'Search campus', discoverSubtitle: 'Find students, shared posts, and upcoming events.', searchPlaceholder: 'Search students, posts, or events…',
+  searchStartTitle: 'Search across campus', searchStartBody: 'Enter a name, topic, or place to find students, posts, and events.', searchStudents: 'Students', searchPosts: 'Posts', searchEvents: 'Events and study sessions', searchGroupEmpty: 'No matching results.', searchNoResults: 'Nothing matched your search.',
+  adminCreateMember: 'Add a member', adminCreateButton: 'Create member', adminRole: 'Role', adminRoleStudent: 'Student', adminRoleAdmin: 'Administrator', adminSaveRole: 'Save role', adminDeleteMember: 'Remove member', adminDeleteMemberConfirm: 'Remove this member and permanently delete their account data?', adminRoleSaved: 'Member role updated.', adminMemberCreated: 'Member created.', adminMemberDeleted: 'Member removed.',
+  errorMemberRole: 'Choose a valid member role.', errorLastAdmin: 'At least one administrator must remain.', errorMemberNotFound: 'Member not found.', errorSelfDelete: 'You cannot remove your own account from the admin panel.',
+});
+Object.assign(messages.kk, {
+  discover: 'Кампусты іздеу', discoverTitle: 'Кампусты іздеу', discoverSubtitle: 'Студенттерді, жазбаларды және алдағы іс-шараларды табыңыз.', searchPlaceholder: 'Студенттерді, жазбаларды немесе іс-шараларды іздеу…',
+  searchStartTitle: 'Кампус бойынша іздеу', searchStartBody: 'Студенттерді, жазбаларды және іс-шараларды табу үшін есім, тақырып немесе орынды енгізіңіз.', searchStudents: 'Студенттер', searchPosts: 'Жазбалар', searchEvents: 'Іс-шаралар мен оқу кездесулері', searchGroupEmpty: 'Сәйкес нәтиже жоқ.', searchNoResults: 'Іздеу бойынша нәтиже табылмады.',
+  adminCreateMember: 'Мүше қосу', adminCreateButton: 'Мүше жасау', adminRole: 'Рөлі', adminRoleStudent: 'Студент', adminRoleAdmin: 'Әкімші', adminSaveRole: 'Рөлді сақтау', adminDeleteMember: 'Мүшені өшіру', adminDeleteMemberConfirm: 'Бұл мүшені және оның аккаунт деректерін біржола өшіресіз бе?', adminRoleSaved: 'Мүше рөлі жаңартылды.', adminMemberCreated: 'Мүше жасалды.', adminMemberDeleted: 'Мүше өшірілді.',
+  errorMemberRole: 'Мүше рөлін таңдаңыз.', errorLastAdmin: 'Кемінде бір әкімші қалуы керек.', errorMemberNotFound: 'Мүше табылмады.', errorSelfDelete: 'Әкімші панелінен өз аккаунтыңызды өшіре алмайсыз.',
+});
+Object.assign(messages.ru, {
+  discover: 'Поиск по кампусу', discoverTitle: 'Поиск по кампусу', discoverSubtitle: 'Ищите студентов, публикации и предстоящие события.', searchPlaceholder: 'Поиск студентов, постов или событий…',
+  searchStartTitle: 'Поиск по кампусу', searchStartBody: 'Введите имя, тему или место, чтобы найти студентов, публикации и события.', searchStudents: 'Студенты', searchPosts: 'Посты', searchEvents: 'События и учебные встречи', searchGroupEmpty: 'Совпадений нет.', searchNoResults: 'По вашему запросу ничего не найдено.',
+  adminCreateMember: 'Добавить участника', adminCreateButton: 'Создать участника', adminRole: 'Роль', adminRoleStudent: 'Студент', adminRoleAdmin: 'Администратор', adminSaveRole: 'Сохранить роль', adminDeleteMember: 'Удалить участника', adminDeleteMemberConfirm: 'Удалить участника и безвозвратно удалить данные его аккаунта?', adminRoleSaved: 'Роль участника обновлена.', adminMemberCreated: 'Участник создан.', adminMemberDeleted: 'Участник удалён.',
+  errorMemberRole: 'Выберите роль участника.', errorLastAdmin: 'Должен остаться хотя бы один администратор.', errorMemberNotFound: 'Участник не найден.', errorSelfDelete: 'Нельзя удалить собственный аккаунт из панели администратора.',
+});
+
+Object.assign(messages.en, {
+  pageTitle: 'Campus — Student Community', metaDescription: 'A welcoming student community to share, connect, and find your campus people.', loadingCampus: 'Loading your campus…', loading: 'Loading…', timerRemaining: '{minutes} minutes and {seconds} seconds remaining',
+  skipToMain: 'Skip to main content', campusHome: 'Campus home', campusNavigation: 'Campus navigation', reportSubmittedBy: 'Reported by {name}',
+  eventLocationPlaceholder: 'Library, room, or online', studyDescriptionPlaceholder: 'What will you work on?', eventDescriptionPlaceholder: 'What should students know?',
+  field: 'Field', reportReason: 'Reason', errorFieldLength: '{field}: enter between {min} and {max} characters.',
+  validationRequired: '{field} is required.', validationMinLength: '{field} must contain at least {min} characters.', validationRange: 'Enter a value for {field} from {min} to {max}.', validationNumber: 'Enter a valid number for {field}.', validationInvalid: 'Check the {field} field and try again.',
+  errorRequestTooLarge: 'This request is too large.', errorInvalidJson: 'Please send valid JSON.', errorAdminRequired: 'Administrator access is required.',
+  errorValidPost: 'Choose a valid post.', errorNoPostText: 'This post has no text to translate.', errorTranslationLanguages: 'Choose English, Kazakh, or Russian for translation.',
+  errorCapacityRange: 'Capacity must be a whole number from {min} to {max}.', errorCapacityBelowCurrent: 'Capacity cannot be lower than the current number of student accounts.',
+  errorEventKindQuery: 'Choose events or study sessions.', errorEventKind: 'Choose an event or study session.', errorFutureDate: 'Choose a future date and time.',
+  errorEventStarted: 'This session has already started.', errorEventHost: 'Only the event host can cancel it.', errorEventNotFound: 'Event not found.', errorReportNotFound: 'Report not found.',
+  errorOwnReport: 'You cannot report your own post.', errorPhotoNotFound: 'Post photo not found.', errorPostChanged: 'The post changed. Reopen it and try again.',
+  errorStudentNotFound: 'Student not found.', errorFollowSelf: 'You cannot follow yourself.', errorPageNotFound: 'That page or action was not found.',
+});
+Object.assign(messages.kk, {
+  pageTitle: 'Campus — Студенттер қауымдастығы', metaDescription: 'Ой бөлісуге, танысуға және кампустағы адамдарды табуға арналған студенттер қауымдастығы.', loadingCampus: 'Кампус жүктелуде…', loading: 'Жүктелуде…', timerRemaining: '{minutes} минут {seconds} секунд қалды',
+  skipToMain: 'Негізгі мазмұнға өту', campusHome: 'Кампустың басты беті', campusNavigation: 'Кампус навигациясы', reportSubmittedBy: 'Шағым жіберген: {name}',
+  eventLocationPlaceholder: 'Кітапхана, аудитория немесе онлайн', studyDescriptionPlaceholder: 'Немен айналысасыз?', eventDescriptionPlaceholder: 'Студенттер нені білуі керек?',
+  field: 'Өріс', reportReason: 'Себебі', errorFieldLength: '{field}: {min}–{max} таңба енгізіңіз.',
+  validationRequired: '{field} өрісін толтырыңыз.', validationMinLength: '{field} кемінде {min} таңбадан тұруы керек.', validationRange: '{field} мәні {min} мен {max} аралығында болуы керек.', validationNumber: '{field} үшін дұрыс сан енгізіңіз.', validationInvalid: '{field} өрісін тексеріп, қайталап көріңіз.',
+  errorRequestTooLarge: 'Сұрау тым үлкен.', errorInvalidJson: 'Жарамды JSON жіберіңіз.', errorAdminRequired: 'Бұл әрекетке әкімші ғана қол жеткізе алады.',
+  errorValidPost: 'Жарамды жазбаны таңдаңыз.', errorNoPostText: 'Бұл жазбада аударуға болатын мәтін жоқ.', errorTranslationLanguages: 'Аудару үшін ағылшын, қазақ немесе орыс тілін таңдаңыз.',
+  errorCapacityRange: 'Сыйымдылық {min} мен {max} аралығындағы бүтін сан болуы керек.', errorCapacityBelowCurrent: 'Шекті тіркелген студент аккаунттарының санынан төмен қоюға болмайды.',
+  errorEventKindQuery: 'Іс-шараны немесе оқу кездесуін таңдаңыз.', errorEventKind: 'Іс-шара не оқу кездесуін таңдаңыз.', errorFutureDate: 'Болашақ күн мен уақытты таңдаңыз.',
+  errorEventStarted: 'Бұл кездесу басталып кетті.', errorEventHost: 'Іс-шарадан тек оны ұйымдастырушы бас тарта алады.', errorEventNotFound: 'Іс-шара табылмады.', errorReportNotFound: 'Шағым табылмады.',
+  errorOwnReport: 'Өз жазбаңызға шағым жібере алмайсыз.', errorPhotoNotFound: 'Жазба фотосы табылмады.', errorPostChanged: 'Жазба өзгерді. Қайта ашып, қайталап көріңіз.',
+  errorStudentNotFound: 'Студент табылмады.', errorFollowSelf: 'Өзіңізге жазыла алмайсыз.', errorPageNotFound: 'Бұл бет не әрекет табылмады.',
+});
+Object.assign(messages.ru, {
+  pageTitle: 'Campus — Студенческое сообщество', metaDescription: 'Дружелюбное сообщество студентов для общения, знакомств и поиска людей в кампусе.', loadingCampus: 'Загружаем кампус…', loading: 'Загрузка…', timerRemaining: 'Осталось {minutes} мин. {seconds} сек.',
+  skipToMain: 'Перейти к основному содержимому', campusHome: 'Главная кампуса', campusNavigation: 'Навигация по кампусу', reportSubmittedBy: 'Жалобу отправил(а): {name}',
+  eventLocationPlaceholder: 'Библиотека, аудитория или онлайн', studyDescriptionPlaceholder: 'Над чем будете работать?', eventDescriptionPlaceholder: 'Что студентам стоит знать?',
+  field: 'Поле', reportReason: 'Причина', errorFieldLength: '{field}: введите от {min} до {max} символов.',
+  validationRequired: 'Заполните поле «{field}».', validationMinLength: 'В поле «{field}» должно быть не менее {min} символов.', validationRange: 'Введите значение для поля «{field}» от {min} до {max}.', validationNumber: 'Введите корректное число для поля «{field}».', validationInvalid: 'Проверьте поле «{field}» и попробуйте снова.',
+  errorRequestTooLarge: 'Запрос слишком большой.', errorInvalidJson: 'Отправьте корректный JSON.', errorAdminRequired: 'Доступ разрешён только администратору.',
+  errorValidPost: 'Выберите корректный пост.', errorNoPostText: 'В этом посте нет текста для перевода.', errorTranslationLanguages: 'Выберите английский, казахский или русский язык для перевода.',
+  errorCapacityRange: 'Вместимость должна быть целым числом от {min} до {max}.', errorCapacityBelowCurrent: 'Нельзя установить лимит ниже текущего числа аккаунтов студентов.',
+  errorEventKindQuery: 'Выберите событие или учебную встречу.', errorEventKind: 'Выберите событие или учебную встречу.', errorFutureDate: 'Выберите будущие дату и время.',
+  errorEventStarted: 'Эта встреча уже началась.', errorEventHost: 'Отменить событие может только его организатор.', errorEventNotFound: 'Событие не найдено.', errorReportNotFound: 'Жалоба не найдена.',
+  errorOwnReport: 'Нельзя пожаловаться на собственный пост.', errorPhotoNotFound: 'Фото поста не найдено.', errorPostChanged: 'Пост изменился. Откройте его снова и повторите попытку.',
+  errorStudentNotFound: 'Студент не найден.', errorFollowSelf: 'Нельзя подписаться на себя.', errorPageNotFound: 'Страница или действие не найдены.',
+});
 
 const storedLocale = (() => { try { return localStorage.getItem('campus-locale'); } catch { return null; } })();
 function readLocalJson(key, fallback) {
@@ -136,7 +197,7 @@ const storedTheme = (() => { try { return localStorage.getItem('campus-theme'); 
 const storedAccessibility = readLocalJson('campus-accessibility', {});
 const storedFocus = readLocalJson('campus-focus-timer', {});
 const state = {
-  user: null, route: 'feed', profileId: null, search: '', students: [], posts: [], profile: null,
+  user: null, route: 'feed', profileId: null, search: '', students: [], searchResults: { students: [], posts: [], events: [] }, posts: [], profile: null,
   connections: null, authMode: 'login', loading: false, editingPostId: null, locale: messages[storedLocale] ? storedLocale : 'en',
   connectionTab: 'following', meta: { session_days: 30, max_users: 500 }, events: [], adminSettings: null,
   adminData: null, adminSearch: '', notifications: [], notificationUnread: 0, singlePost: null,
@@ -146,6 +207,15 @@ const state = {
 if (state.focus.activeUntil) state.focus.secondsLeft = Math.max(0, Math.ceil((state.focus.activeUntil - Date.now()) / 1000));
 state.i18n = messages[state.locale];
 const tr = (key, variables = {}) => String(state.i18n[key] ?? messages.en[key] ?? key).replace(/\{(\w+)\}/g, (_, name) => String(variables[name] ?? ''));
+function syncLocalizedDocument() {
+  document.documentElement.lang = state.locale;
+  document.title = tr('pageTitle');
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = tr('metaDescription');
+  const bootMessage = app.querySelector('[data-boot-message]');
+  if (bootMessage) bootMessage.textContent = tr('loadingCampus');
+}
+syncLocalizedDocument();
 function translationLanguageName(code) {
   const key = { en: 'sourceEnglish', kk: 'sourceKazakh', ru: 'sourceRussian' }[code];
   return key ? tr(key) : String(code || '');
@@ -164,6 +234,22 @@ function applyTheme() {
 }
 function themeButtonLabel() {
   return tr(state.theme === 'dark' ? 'lightTheme' : 'darkTheme');
+}
+const validationFieldKeys = {
+  full_name: 'fullName', major: 'major', faculty: 'faculty', email: 'universityEmail', password: 'password',
+  title: 'titleLabel', location: 'locationLabel', starts_at: 'dateTimeLabel', capacity: 'capacityLabel',
+  max_users: 'accountCapacity', description: 'descriptionLabel', image_alt: 'photoDescription', role: 'adminRole',
+};
+function localizedValidationMessage(field) {
+  const label = tr(validationFieldKeys[field.name] || 'field');
+  if (field.validity.valueMissing) return tr('validationRequired', { field: label });
+  if (field.validity.typeMismatch && field.type === 'email') return tr('errorEmail');
+  if (field.validity.tooShort) return tr('validationMinLength', { field: label, min: field.minLength });
+  if (field.validity.badInput) return tr('validationNumber', { field: label });
+  if (field.type === 'number' && (field.validity.rangeUnderflow || field.validity.rangeOverflow)) {
+    return tr('validationRange', { field: label, min: field.min || '1', max: field.max || '∞' });
+  }
+  return tr('validationInvalid', { field: label });
 }
 function saveFocus() {
   try { localStorage.setItem('campus-focus-timer', JSON.stringify(state.focus)); } catch {}
@@ -190,11 +276,26 @@ function updateFocusClock() {
     saveFocus();
   }
   const clock = document.querySelector('[data-focus-clock]');
-  if (clock) clock.textContent = `${String(Math.floor(state.focus.secondsLeft / 60)).padStart(2, '0')}:${String(state.focus.secondsLeft % 60).padStart(2, '0')}`;
+  if (clock) {
+    clock.textContent = `${String(Math.floor(state.focus.secondsLeft / 60)).padStart(2, '0')}:${String(state.focus.secondsLeft % 60).padStart(2, '0')}`;
+    clock.setAttribute('aria-label', tr('timerRemaining', { minutes: Math.floor(state.focus.secondsLeft / 60), seconds: state.focus.secondsLeft % 60 }));
+  }
   const toggle = document.querySelector('[data-action="focus-toggle"]');
   if (toggle) toggle.textContent = state.focus.activeUntil ? tr('pauseTimer') : tr('startTimer');
 }
 let focusInterval = null;
+app.addEventListener('invalid', event => {
+  const field = event.target;
+  if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
+    field.setCustomValidity(localizedValidationMessage(field));
+  }
+}, true);
+app.addEventListener('input', event => {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity('');
+});
+app.addEventListener('change', event => {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) event.target.setCustomValidity('');
+});
 async function translatePost(button) {
   const id = Number(button.dataset.id);
   const post = button.closest('.post-card');
@@ -229,8 +330,7 @@ async function translatePost(button) {
     saveTranslationCache();
     render();
   } catch (error) {
-    const localized = localizeServerError(error.message);
-    const message = localized === error.message ? tr('translationFailed') : localized;
+    const message = error.message || tr('translationFailed');
     if (feedback?.isConnected) {
       showFeedback(message, true);
       button.disabled = false;
@@ -254,7 +354,10 @@ const date = value => {
   return new Intl.DateTimeFormat(state.locale === 'kk' ? 'kk-KZ' : state.locale === 'ru' ? 'ru-RU' : 'en', { month: 'short', day: 'numeric' }).format(parsed);
 };
 function localizeServerError(message) {
+  message = String(message ?? '');
   const exact = {
+    'Request is too large.': 'errorRequestTooLarge', 'Please send valid JSON.': 'errorInvalidJson',
+    'Administrator access is required.': 'errorAdminRequired', 'Choose a valid post.': 'errorValidPost',
     'Please log in to continue.': 'errorLogin', 'Enter a valid email address.': 'errorEmail',
     'Use a password with at least 8 characters.': 'errorPassword', 'That email is already registered.': 'errorDuplicate',
     'Email or password is incorrect.': 'errorCredentials', 'Post must be between 1 and 2000 characters.': 'errorPost',
@@ -262,11 +365,31 @@ function localizeServerError(message) {
     'The translation service is unavailable. Please try again later.': 'translationFailed',
     'The translation service has reached its usage limit. Please try again later.': 'translationLimit',
     'Choose a post language different from your interface language.': 'translationSameLanguageError',
+    'This post has no text to translate.': 'errorNoPostText',
+    'Choose English, Kazakh, or Russian for translation.': 'errorTranslationLanguages',
+    'Capacity cannot be lower than the current number of student accounts.': 'errorCapacityBelowCurrent',
+    'Choose events or study sessions.': 'errorEventKindQuery',
+    'Choose an event or study session.': 'errorEventKind',
+    'Choose a future date and time.': 'errorFutureDate',
+    'This session has already started.': 'errorEventStarted',
+    'Only the event host can cancel it.': 'errorEventHost',
+    'Event not found.': 'errorEventNotFound',
+    'Report not found.': 'errorReportNotFound',
+    'You cannot report your own post.': 'errorOwnReport',
+    'Post photo not found.': 'errorPhotoNotFound',
+    'The post changed. Reopen it and try again.': 'errorPostChanged',
+    'Student not found.': 'errorStudentNotFound',
+    'You cannot follow yourself.': 'errorFollowSelf',
+    'That page or action was not found.': 'errorPageNotFound',
     'Choose a PNG, JPEG, or WebP image.': 'photoType', 'The selected file does not match its image type.': 'photoType',
     'Photo must be 1.4 MB or smaller.': 'photoTooLarge',
     'Photo description must be between 1 and 200 characters.': 'photoDescriptionTooLong',
     'Write a post or add a photo.': 'postEmpty',
     'Post text must be 2000 characters or fewer.': 'postTooLong',
+    'Choose a valid member role.': 'errorMemberRole',
+    'At least one administrator must remain.': 'errorLastAdmin',
+    'Member not found.': 'errorMemberNotFound',
+    'You cannot remove your own account from the admin panel.': 'errorSelfDelete',
     'You can only edit your own posts.': 'errorOwnerEdit', 'You can only delete your own posts.': 'errorOwnerDelete',
     'Something went wrong. Please try again.': 'errorGeneric',
   };
@@ -274,9 +397,21 @@ function localizeServerError(message) {
     const key = exact[message];
     return tr(key);
   }
+  const length = message.match(/^(.+) must be between 1 and (\d+) characters\.$/i);
+  if (length) {
+    const fieldKeys = {
+      Name: 'fullName', Email: 'universityEmail', Major: 'major', Faculty: 'faculty',
+      Password: 'password', Comment: 'comment', Title: 'titleLabel', Description: 'descriptionLabel',
+      Location: 'locationLabel', Reason: 'reportReason', 'Photo description': 'photoDescription',
+    };
+    const fieldKey = fieldKeys[length[1]];
+    return tr('errorFieldLength', { field: fieldKey ? tr(fieldKey) : tr('field'), min: 1, max: length[2] });
+  }
+  const capacityRange = message.match(/^Capacity must be a whole number from 1 to ([\d,]+)\.$/i);
+  if (capacityRange) return tr('errorCapacityRange', { min: 1, max: capacityRange[1] });
   const capacity = message.match(/reached its (\d+)-student account limit/i);
   if (capacity) return tr('errorCapacity', { count: capacity[1] });
-  return message || tr('errorGeneric');
+  return tr('errorGeneric');
 }
 async function api(url, options = {}) {
   const response = await fetch('/api/' + url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }, credentials: 'same-origin' });
@@ -309,7 +444,7 @@ window.addEventListener('popstate', () => {
 
 const avatar = (name, large = false) => `<div class="avatar${large ? ' large' : ''}" aria-hidden="true">${esc(initials(name))}</div>`;
 function brand() {
-  return `<a class="brand" href="#feed" data-route="feed" aria-label="Campus home"><span class="brand-mark">c</span><span>campus<small>${esc(tr('brandSub'))}</small></span></a>`;
+  return `<a class="brand" href="#feed" data-route="feed" aria-label="${esc(tr('campusHome'))}"><span class="brand-mark">c</span><span>campus<small>${esc(tr('brandSub'))}</small></span></a>`;
 }
 function languagePicker(extraClass = '') {
   return `<label class="language-picker ${extraClass}"><span class="sr-only">${esc(tr('language'))}</span><select data-language aria-label="${esc(tr('language'))}">${Object.entries(localeNames).map(([code, label]) => `<option value="${code}"${state.locale === code ? ' selected' : ''}>${label}</option>`).join('')}</select></label>`;
@@ -327,17 +462,16 @@ function shell(content) {
     ? `<span class="notification-count" data-notification-count>${state.notificationUnread > 99 ? '99+' : state.notificationUnread}</span>`
     : '<span class="notification-count" data-notification-count hidden></span>';
   return `<div class="shell">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">${esc(tr('skipToMain'))}</a>
     <header class="topbar"><div class="topbar-inner">${brand()}<div class="top-actions">${languagePicker()}${accessibilityMenu()}<button class="notification-button" data-route="notifications" aria-label="${esc(tr('notifications'))}">${esc(tr('notifications'))}${notificationBadge}</button><button class="button ghost small top-profile" data-route="profile" data-id="${profileId}">${esc(tr('profile'))}</button><div class="user-mini">${avatar(state.user.full_name)}<span class="name">${esc(state.user.full_name)}</span></div><button class="icon-button" data-action="logout" title="${esc(tr('logout'))}" aria-label="${esc(tr('logout'))}">↪</button></div></div></header>
     <div class="layout"><aside class="side-card"><div class="side-group">${navLink('feed', '⌂', tr('home'))}${navLink('discover', '⌕', tr('discover'))}${navLink('events', '◷', tr('eventsNav'))}${navLink('study', '▦', tr('studyNav'))}${navLink('saved', '▣', tr('savedNav'))}${navLink('connections', '♡', tr('connections'))}${navLink('notifications', '•', tr('notifications'))}</div><div class="sidebar-label">${esc(tr('campus'))}</div><button class="side-link${state.route === 'profile' && Number(state.profileId) === Number(profileId) ? ' active' : ''}" data-route="profile" data-id="${profileId}"><span class="ico" aria-hidden="true">◉</span>${esc(tr('profile'))}</button>${state.user.role === 'admin' ? navLink('admin', '⚙', tr('adminNav')) : ''}<div class="sidebar-label">${esc(tr('account'))}</div><button class="side-link" data-action="logout"><span class="ico" aria-hidden="true">↪</span>${esc(tr('logout'))}</button><div class="sidebar-note"><span class="online-dot"></span>${esc(tr('communityEyebrow'))}</div></aside>
       <main class="main" id="main-content">${content}</main>
       <aside class="right-column"><section class="welcome"><small>${esc(tr('communityEyebrow'))}</small><h2>${esc(tr('welcome', { name: label }))}</h2><p>${esc(tr('welcomeBody'))}</p></section><section class="panel"><h3>${esc(tr('network'))}</h3><div id="mini-stats"><div class="stat-row"><span>${esc(tr('following'))}</span><strong>—</strong></div><div class="stat-row"><span>${esc(tr('followers'))}</span><strong>—</strong></div></div></section><section class="panel"><h3>${esc(tr('peopleKnow'))}</h3><div id="suggestions"><span class="muted" style="font-size:12px">…</span></div></section><section class="campus-note"><span class="campus-note-mark">✳</span><div><b>${esc(tr('about'))}</b><p>${esc(tr('aboutBody'))}</p></div></section></aside>
-    </div><nav class="mobile-nav" aria-label="Campus navigation"><button data-route="feed"${state.route === 'feed' ? ' aria-current="page"' : ''}><span>⌂</span>${esc(tr('home'))}</button><button data-route="discover"${state.route === 'discover' ? ' aria-current="page"' : ''}><span>⌕</span>${esc(tr('discover'))}</button><button data-route="events"${state.route === 'events' ? ' aria-current="page"' : ''}><span>◷</span>${esc(tr('eventsNav'))}</button><button data-route="study"${state.route === 'study' ? ' aria-current="page"' : ''}><span>▦</span>${esc(tr('studyNav'))}</button><button data-route="notifications"${state.route === 'notifications' ? ' aria-current="page"' : ''}><span>•</span>${esc(tr('notifications'))}${notificationBadge}</button><button data-route="profile" data-id="${profileId}"${state.route === 'profile' ? ' aria-current="page"' : ''}><span>◉</span>${esc(tr('profile'))}</button>${state.user.role === 'admin' ? `<button data-route="admin"${state.route === 'admin' ? ' aria-current="page"' : ''}><span>⚙</span>${esc(tr('adminNav'))}</button>` : ''}</nav></div>`;
+    </div><nav class="mobile-nav" aria-label="${esc(tr('campusNavigation'))}"><button data-route="feed"${state.route === 'feed' ? ' aria-current="page"' : ''}><span>⌂</span>${esc(tr('home'))}</button><button data-route="discover"${state.route === 'discover' ? ' aria-current="page"' : ''}><span>⌕</span>${esc(tr('discover'))}</button><button data-route="events"${state.route === 'events' ? ' aria-current="page"' : ''}><span>◷</span>${esc(tr('eventsNav'))}</button><button data-route="study"${state.route === 'study' ? ' aria-current="page"' : ''}><span>▦</span>${esc(tr('studyNav'))}</button><button data-route="notifications"${state.route === 'notifications' ? ' aria-current="page"' : ''}><span>•</span>${esc(tr('notifications'))}${notificationBadge}</button><button data-route="profile" data-id="${profileId}"${state.route === 'profile' ? ' aria-current="page"' : ''}><span>◉</span>${esc(tr('profile'))}</button>${state.user.role === 'admin' ? `<button data-route="admin"${state.route === 'admin' ? ' aria-current="page"' : ''}><span>⚙</span>${esc(tr('adminNav'))}</button>` : ''}</nav></div>`;
 }
 
 function postCard(p){
-  const fallback = { edit: 'Edit post', remove: 'Delete post', cancel: 'Cancel', saveChanges: 'Save changes', edited: 'edited', like: 'Like', liked: 'Liked', comment: 'Comment', save: 'Save', saved: 'Saved', likes: 'likes', comments: 'comments', commentPlaceholder: 'Write a kind comment…', send: 'Send' };
-  const label = key => state.i18n?.[key] || fallback[key] || key;
+  const label = key => tr(key);
   const owner = Number(p.user_id) === Number(state.user.user_id);
   const editing = owner && Number(state.editingPostId) === Number(p.post_id);
   const wasEdited = p.updated_at && p.updated_at !== p.created_at;
@@ -352,7 +486,7 @@ function postCard(p){
   const photo = p.has_image ? `<img class="post-image" data-current-photo src="/api/posts/${p.post_id}/image?v=${encodeURIComponent(p.updated_at || '')}" alt="${esc(photoAlt)}"${editing ? '' : ' loading="lazy"'}>` : '';
   const caption = esc(tr(p.has_image ? 'photoCaption' : 'composerPlaceholder'));
   return `<article class="post-card" data-post="${p.post_id}" data-updated-at="${esc(p.updated_at || '')}">
-    <div class="post-head">${avatar(p.full_name)}<div class="post-author-block"><div class="post-author"><a href="#profile/${p.user_id}" data-route="profile" data-id="${p.user_id}">${esc(p.full_name)}</a></div><div class="post-meta">${esc(p.major || state.i18n?.student || 'Student')} · ${date(p.created_at)}${wasEdited ? ` · ${label('edited')}` : ''}</div></div>${owner ? `<div class="post-owner-actions"><button class="icon-button" data-action="edit-post" data-id="${p.post_id}" title="${label('edit')}" aria-label="${label('edit')}">✎</button><button class="icon-button" data-action="delete-post" data-id="${p.post_id}" title="${label('remove')}" aria-label="${label('remove')}">×</button></div>` : ''}</div>
+    <div class="post-head">${avatar(p.full_name)}<div class="post-author-block"><div class="post-author"><a href="#profile/${p.user_id}" data-route="profile" data-id="${p.user_id}">${esc(p.full_name)}</a></div><div class="post-meta">${esc(p.major || tr('student'))} · ${date(p.created_at)}${wasEdited ? ` · ${label('edited')}` : ''}</div></div>${owner ? `<div class="post-owner-actions"><button class="icon-button" data-action="edit-post" data-id="${p.post_id}" title="${label('edit')}" aria-label="${label('edit')}">✎</button><button class="icon-button" data-action="delete-post" data-id="${p.post_id}" title="${label('remove')}" aria-label="${label('remove')}">×</button></div>` : ''}</div>
     ${editing ? `<form class="edit-post-form" data-post="${p.post_id}">
       ${photoFields(`<textarea name="content" maxlength="2000" placeholder="${caption}" aria-label="${caption}">${esc(p.content)}</textarea>`, p, photo)}
       <div class="edit-post-controls"><button class="button ghost small" type="button" data-action="cancel-edit-post">${label('cancel')}</button><button class="button small">${label('saveChanges')}</button></div>
@@ -410,19 +544,24 @@ function studentCard(user) {
   return `<div class="student-card">${avatar(user.full_name)}<div class="student-info"><b><a href="#profile/${user.user_id}" data-route="profile" data-id="${user.user_id}">${esc(user.full_name)}</a></b><small>${esc(user.major || user.faculty || tr('student'))} · ${Number(user.follower_count) || 0} ${esc(tr('followers').toLowerCase())}</small></div><button class="button ${following ? 'secondary small' : 'small'}" data-action="follow" data-id="${user.user_id}">${following ? esc(tr('following')) : esc(tr('follow'))}</button></div>`;
 }
 function discoverPage() {
-  return `${heading(tr('discoverTitle'), tr('discoverSubtitle'))}<form id="search-form" class="search-row"><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input class="searchbox" name="q" value="${esc(state.search)}" placeholder="${esc(tr('searchPlaceholder'))}" aria-label="${esc(tr('searchPlaceholder'))}"></div><button class="button">${esc(tr('search'))}</button></form><section class="directory">${state.students.length ? state.students.map(studentCard).join('') : empty('⌕', tr('noStudents'), tr('noStudentsBody'))}</section>`;
+  const results = state.searchResults || { students: [], posts: [], events: [] };
+  const group = (title, items, content) => `<section class="search-result-group"><div class="search-result-heading"><h2>${esc(title)}</h2><span>${items.length}</span></div>${items.length ? content : `<p class="search-group-empty">${esc(tr('searchGroupEmpty'))}</p>`}</section>`;
+  const resultBody = state.search
+    ? `<div class="search-results" aria-live="polite">${group(tr('searchStudents'), results.students, `<div class="directory">${results.students.map(studentCard).join('')}</div>`)}${group(tr('searchPosts'), results.posts, `<div class="feed">${results.posts.map(postCard).join('')}</div>`)}${group(tr('searchEvents'), results.events, `<div class="event-list">${results.events.map(eventCard).join('')}</div>`)}</div>`
+    : `<section class="search-start panel"><h2>${esc(tr('searchStartTitle'))}</h2><p>${esc(tr('searchStartBody'))}</p></section>`;
+  return `${heading(tr('discoverTitle'), tr('discoverSubtitle'))}<form id="search-form" class="search-row"><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input class="searchbox" name="q" value="${esc(state.search)}" placeholder="${esc(tr('searchPlaceholder'))}" aria-label="${esc(tr('searchPlaceholder'))}"></div><button class="button">${esc(tr('search'))}</button></form>${resultBody}`;
 }
 function profilePage() {
   const profile = state.profile;
   if (!profile) return `<div class="empty">${esc(tr('profileTitle'))}…</div>`;
   const user = profile.user;
-  return `${heading(tr('profileTitle'), tr('profileSubtitle'))}<section class="profile-card">${avatar(user.full_name, true)}<div class="profile-copy"><h2>${esc(user.full_name)} ${profile.is_me ? `<span class="muted profile-you">(${esc(tr('you'))})</span>` : ''}${profile.is_me && state.user.role === 'admin' ? '<span class="role-badge">Admin</span>' : ''}</h2><p>${esc(user.major || tr('student'))}${user.faculty ? ` · ${esc(user.faculty)}` : ''}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}${profile.is_me && state.user.role === 'admin' ? `<button class="button secondary small" data-route="admin">${esc(tr('adminNav'))}</button>` : ''}</div><div class="profile-stats"><span><strong>${Number(profile.follower_count) || 0}</strong>${esc(tr('followers'))}</span><span><strong>${Number(profile.following_count) || 0}</strong>${esc(tr('following'))}</span></div>${!profile.is_me ? `<button class="button ${profile.followed_by_me ? 'secondary' : ''}" data-action="follow" data-id="${user.user_id}">${profile.followed_by_me ? esc(tr('following')) : esc(tr('follow'))}</button>` : ''}</section><div class="section-heading"><h2>${esc(tr('posts'))}</h2></div><section class="feed">${profile.posts.length ? profile.posts.map(postCard).join('') : empty('◌', tr('noPosts'), tr('noPostsBody'))}</section>`;
+  return `${heading(tr('profileTitle'), tr('profileSubtitle'))}<section class="profile-card">${avatar(user.full_name, true)}<div class="profile-copy"><h2>${esc(user.full_name)} ${profile.is_me ? `<span class="muted profile-you">(${esc(tr('you'))})</span>` : ''}${profile.is_me && state.user.role === 'admin' ? `<span class="role-badge">${esc(tr('adminRoleAdmin'))}</span>` : ''}</h2><p>${esc(user.major || tr('student'))}${user.faculty ? ` · ${esc(user.faculty)}` : ''}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}${profile.is_me && state.user.role === 'admin' ? `<button class="button secondary small" data-route="admin">${esc(tr('adminNav'))}</button>` : ''}</div><div class="profile-stats"><span><strong>${Number(profile.follower_count) || 0}</strong>${esc(tr('followers'))}</span><span><strong>${Number(profile.following_count) || 0}</strong>${esc(tr('following'))}</span></div>${!profile.is_me ? `<button class="button ${profile.followed_by_me ? 'secondary' : ''}" data-action="follow" data-id="${user.user_id}">${profile.followed_by_me ? esc(tr('following')) : esc(tr('follow'))}</button>` : ''}</section><div class="section-heading"><h2>${esc(tr('posts'))}</h2></div><section class="feed">${profile.posts.length ? profile.posts.map(postCard).join('') : empty('◌', tr('noPosts'), tr('noPostsBody'))}</section>`;
 }
 function connectionsPage() {
   const connections = state.connections;
   if (!connections) return `<div class="empty">${esc(tr('connectionsTitle'))}…</div>`;
   const current = state.connectionTab === 'followers' ? connections.followers : connections.following;
-  return `${heading(tr('connectionsTitle'), tr('connectionsSubtitle'))}<div class="connections-tabs"><button class="button ${state.connectionTab === 'following' ? '' : 'secondary'} small" data-action="connection-tab" data-tab="following">${esc(tr('following'))} (${connections.following.length})</button><button class="button ${state.connectionTab === 'followers' ? '' : 'secondary'} small" data-action="connection-tab" data-tab="followers">${esc(tr('followers'))} (${connections.followers.length})</button></div><section class="directory">${current.length ? current.map(user => `<div class="student-card">${avatar(user.full_name)}<div class="student-info"><b><a href="#profile/${user.user_id}" data-route="profile" data-id="${user.user_id}">${esc(user.full_name)}</a></b><small>${esc(user.major || 'Student')}</small></div>${state.connectionTab === 'following' ? `<button class="button secondary small" data-action="unfollow" data-id="${user.user_id}">${esc(tr('following'))}</button>` : ''}</div>`).join('') : empty('♡', state.connectionTab === 'followers' ? tr('noFollowers') : tr('noFollowing'), state.connectionTab === 'followers' ? tr('noFollowersBody') : tr('noFollowingBody'))}</section>`;
+  return `${heading(tr('connectionsTitle'), tr('connectionsSubtitle'))}<div class="connections-tabs"><button class="button ${state.connectionTab === 'following' ? '' : 'secondary'} small" data-action="connection-tab" data-tab="following">${esc(tr('following'))} (${connections.following.length})</button><button class="button ${state.connectionTab === 'followers' ? '' : 'secondary'} small" data-action="connection-tab" data-tab="followers">${esc(tr('followers'))} (${connections.followers.length})</button></div><section class="directory">${current.length ? current.map(user => `<div class="student-card">${avatar(user.full_name)}<div class="student-info"><b><a href="#profile/${user.user_id}" data-route="profile" data-id="${user.user_id}">${esc(user.full_name)}</a></b><small>${esc(user.major || tr('student'))}</small></div>${state.connectionTab === 'following' ? `<button class="button secondary small" data-action="unfollow" data-id="${user.user_id}">${esc(tr('following'))}</button>` : ''}</div>`).join('') : empty('♡', state.connectionTab === 'followers' ? tr('noFollowers') : tr('noFollowing'), state.connectionTab === 'followers' ? tr('noFollowersBody') : tr('noFollowingBody'))}</section>`;
 }
 function savedPage() {
   return `${heading(tr('savedTitle'), tr('savedSubtitle'))}<section class="feed">${state.posts.length ? state.posts.map(postCard).join('') : empty('▣', tr('noSaved'), tr('noSavedBody'))}</section>`;
@@ -432,7 +571,7 @@ function localDateTime(value = new Date()) {
 }
 function eventForm(kind) {
   const study = kind === 'study';
-  return `<form class="panel event-form" id="event-form"><h2>${esc(tr(study ? 'createStudy' : 'createEvent'))}</h2><input type="hidden" name="kind" value="${kind}"><div class="event-form-grid"><label>${esc(tr('titleLabel'))}<input name="title" maxlength="100" required></label><label>${esc(tr('locationLabel'))}<input name="location" maxlength="160" required placeholder="Library, room, or online"></label><label>${esc(tr('dateTimeLabel'))}<input type="datetime-local" name="starts_at" min="${localDateTime(new Date(Date.now() + 60000))}" value="${localDateTime(new Date(Date.now() + 3600000))}" required></label><label>${esc(tr('capacityLabel'))}<input type="number" name="capacity" min="1" max="500" value="${study ? 6 : 30}" required></label></div><label>${esc(tr('descriptionLabel'))}<textarea name="description" maxlength="500" rows="3" placeholder="${study ? 'What will you work on?' : 'What should students know?'}"></textarea></label><button class="button">${esc(tr(study ? 'publishStudy' : 'publishEvent'))}</button></form>`;
+  return `<form class="panel event-form" id="event-form"><h2>${esc(tr(study ? 'createStudy' : 'createEvent'))}</h2><input type="hidden" name="kind" value="${kind}"><div class="event-form-grid"><label>${esc(tr('titleLabel'))}<input name="title" maxlength="100" required></label><label>${esc(tr('locationLabel'))}<input name="location" maxlength="160" required placeholder="${esc(tr('eventLocationPlaceholder'))}"></label><label>${esc(tr('dateTimeLabel'))}<input type="datetime-local" name="starts_at" min="${localDateTime(new Date(Date.now() + 60000))}" value="${localDateTime(new Date(Date.now() + 3600000))}" required></label><label>${esc(tr('capacityLabel'))}<input type="number" name="capacity" min="1" max="500" value="${study ? 6 : 30}" required></label></div><label>${esc(tr('descriptionLabel'))}<textarea name="description" maxlength="500" rows="3" placeholder="${esc(tr(study ? 'studyDescriptionPlaceholder' : 'eventDescriptionPlaceholder'))}"></textarea></label><button class="button">${esc(tr(study ? 'publishStudy' : 'publishEvent'))}</button></form>`;
 }
 function eventCard(item) {
   const dateLocale = state.locale === 'kk' ? 'kk-KZ' : state.locale === 'ru' ? 'ru-RU' : 'en';
@@ -440,9 +579,7 @@ function eventCard(item) {
   const joined = item.my_status;
   const buttonLabel = joined ? tr('leaveEvent') : Number(item.attendee_count) >= Number(item.capacity) ? tr('joinWaitlist') : tr(item.kind === 'study' ? 'joinStudy' : 'joinEvent');
   const participantNames = (item.attendees || []).map(user => esc(user.full_name)).join(', ');
-  const cancelLabel = item.kind === 'study'
-    ? (state.i18n?.cancelStudy || 'Cancel study session')
-    : (state.i18n?.cancelEvent || 'Cancel event');
+  const cancelLabel = tr(item.kind === 'study' ? 'cancelStudy' : 'cancelEvent');
   return `<article class="event-card panel"><div class="event-card-top"><span class="event-kind">${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))}</span><span class="event-capacity">${Number(item.attendee_count)}/${Number(item.capacity)} ${esc(tr('attendees'))}</span></div><h2>${esc(item.title)}</h2><p class="event-description">${esc(item.description || '')}</p><div class="event-details"><span>◷ ${esc(start)}</span><span>⌖ ${esc(item.location)}</span><span>${esc(tr('host'))}: ${esc(item.host_name)}</span>${Number(item.waitlist_count) ? `<span>◌ ${Number(item.waitlist_count)} ${esc(tr('waitingList'))}</span>` : ''}</div>${participantNames ? `<p class="event-participants"><b>${esc(tr('attendees'))}:</b> ${participantNames}${Number(item.attendee_count) > item.attendees.length ? ` +${Number(item.attendee_count) - item.attendees.length}` : ''}</p>` : ''}<div class="event-card-actions">${joined === 'waitlisted' ? `<span class="waitlist-position">${esc(tr('onWaitlist', { position: item.my_waitlist_position }))}</span>` : ''}<button class="button ${joined ? 'secondary' : ''} small" data-action="event-rsvp" data-id="${item.event_id}" data-joined="${joined || ''}">${esc(buttonLabel)}</button>${Number(item.user_id) === Number(state.user.user_id) ? `<button class="button ghost small" data-action="delete-event" data-id="${item.event_id}" data-kind="${item.kind}" aria-label="${esc(cancelLabel)}">${esc(cancelLabel)}</button>` : ''}</div></article>`;
 }
 function eventList() {
@@ -454,21 +591,25 @@ function eventsPage() {
 function focusTimer() {
   const seconds = Math.max(0, Number(state.focus.secondsLeft) || 0);
   const title = state.focus.mode === 'break' ? tr('shortBreak') : tr('focusSprint');
-  return `<section class="focus-timer panel"><div class="focus-timer-heading"><div><span class="eyebrow">${esc(tr('focusTitle'))}</span><h2>${esc(title)}</h2></div><span class="focus-mark" aria-hidden="true">◷</span></div><div class="focus-clock" data-focus-clock aria-label="${Math.floor(seconds / 60)} minutes ${seconds % 60} seconds remaining">${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}</div><div class="focus-mode-controls"><button class="button ${state.focus.mode === 'focus' ? '' : 'secondary'} small" data-action="focus-mode" data-mode="focus">${esc(tr('focusSprint'))}</button><button class="button ${state.focus.mode === 'break' ? '' : 'secondary'} small" data-action="focus-mode" data-mode="break">${esc(tr('shortBreak'))}</button></div><div class="focus-actions"><button class="button" data-action="focus-toggle">${esc(state.focus.activeUntil ? tr('pauseTimer') : tr('startTimer'))}</button><button class="button ghost" data-action="focus-reset">${esc(tr('resetTimer'))}</button></div></section>`;
+  return `<section class="focus-timer panel"><div class="focus-timer-heading"><div><span class="eyebrow">${esc(tr('focusTitle'))}</span><h2>${esc(title)}</h2></div><span class="focus-mark" aria-hidden="true">◷</span></div><div class="focus-clock" data-focus-clock aria-label="${esc(tr('timerRemaining', { minutes: Math.floor(seconds / 60), seconds: seconds % 60 }))}">${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}</div><div class="focus-mode-controls"><button class="button ${state.focus.mode === 'focus' ? '' : 'secondary'} small" data-action="focus-mode" data-mode="focus">${esc(tr('focusSprint'))}</button><button class="button ${state.focus.mode === 'break' ? '' : 'secondary'} small" data-action="focus-mode" data-mode="break">${esc(tr('shortBreak'))}</button></div><div class="focus-actions"><button class="button" data-action="focus-toggle">${esc(state.focus.activeUntil ? tr('pauseTimer') : tr('startTimer'))}</button><button class="button ghost" data-action="focus-reset">${esc(tr('resetTimer'))}</button></div></section>`;
 }
 function studyPage() {
   return `${heading(tr('studyTitle'), tr('studySubtitle'))}${focusTimer()}${eventForm('study')}${eventList()}`;
 }
 function adminPage() {
-  if (!state.adminSettings || !state.adminData) return `${heading(tr('adminTitle'), tr('adminSubtitle'))}<section class="panel">Loading…</section>`;
+  if (!state.adminSettings || !state.adminData) return `${heading(tr('adminTitle'), tr('adminSubtitle'))}<section class="panel">${esc(tr('loading'))}</section>`;
   const { overview, users, reports, events } = state.adminData;
   const dateLocale = state.locale === 'kk' ? 'kk-KZ' : state.locale === 'ru' ? 'ru-RU' : 'en';
   const adminDate = value => new Intl.DateTimeFormat(dateLocale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
   return `${heading(tr('adminTitle'), tr('adminSubtitle'))}
     <section class="admin-stats panel"><h2>${esc(tr('adminOverview'))}</h2><div class="admin-stat-grid"><div><b>${overview.users}</b><span>${esc(tr('adminUserCount'))}</span></div><div><b>${overview.posts}</b><span>${esc(tr('adminPostCount'))}</span></div><div><b>${overview.events}</b><span>${esc(tr('adminEventCount'))}</span></div><div><b>${overview.open_reports}</b><span>${esc(tr('adminReportCount'))}</span></div></div></section>
     <form class="panel admin-form" id="admin-settings-form"><h2>${esc(tr('accountCapacity'))}</h2><p>${esc(tr('currentStudents', { count: state.adminSettings.registered_users }))}</p><label>${esc(tr('accountCapacity'))}<input type="number" name="max_users" min="${Math.max(1, state.adminSettings.registered_users)}" max="1000000" value="${state.adminSettings.max_users}" required></label><button class="button">${esc(tr('saveCapacity'))}</button></form>
-    <section class="panel admin-section"><h2>${esc(tr('adminUsers'))}</h2><form class="admin-search" id="admin-user-search"><input name="q" value="${esc(state.adminSearch)}" placeholder="${esc(tr('adminSearch'))}" aria-label="${esc(tr('adminSearch'))}"><button class="button secondary small">${esc(tr('search'))}</button></form><div class="admin-user-list">${users.length ? users.map(user => `<div class="admin-user-row"><div class="admin-user-main">${avatar(user.full_name)}<div><b>${esc(user.full_name)}</b><small>${esc(user.major || '')} · ${esc(user.email)}</small></div></div><span class="role-badge">${esc(user.role)}</span></div>`).join('') : `<p class="admin-empty">${esc(tr('adminNoUsers'))}</p>`}</div></section>
-    <section class="panel admin-section"><h2>${esc(tr('reportQueue'))}</h2><div class="admin-report-list">${reports.length ? reports.map(report => `<article class="admin-report"><div><b>${esc(report.post_author)}</b><small>Reported by ${esc(report.reporter_name)} · ${esc(adminDate(report.created_at))}</small><p>${esc(report.post_content)}</p>${report.reason ? `<small>${esc(report.reason)}</small>` : ''}</div><div class="admin-row-actions"><button class="button ghost small" data-action="resolve-report" data-id="${report.report_id}">${esc(tr('resolveReport'))}</button><button class="button small danger" data-action="admin-delete-post" data-id="${report.post_id}">${esc(tr('reportPostAction'))}</button></div></article>`).join('') : `<p class="admin-empty">${esc(tr('reportEmpty'))}</p>`}</div></section>
+    <section class="panel admin-section"><h2>${esc(tr('adminUsers'))}</h2>
+      <form class="admin-search" id="admin-user-search"><input name="q" value="${esc(state.adminSearch)}" placeholder="${esc(tr('adminSearch'))}" aria-label="${esc(tr('adminSearch'))}"><button class="button secondary small">${esc(tr('search'))}</button></form>
+      <form class="admin-create-user" id="admin-create-user"><h3>${esc(tr('adminCreateMember'))}</h3><div class="admin-create-grid"><label>${esc(tr('fullName'))}<input name="full_name" maxlength="100" required></label><label>${esc(tr('universityEmail'))}<input name="email" type="email" maxlength="150" required></label><label>${esc(tr('major'))}<input name="major" maxlength="100" required></label><label>${esc(tr('faculty'))}<input name="faculty" maxlength="100"></label><label>${esc(tr('password'))}<input name="password" type="password" minlength="8" maxlength="200" required></label><label>${esc(tr('adminRole'))}<select name="role"><option value="student">${esc(tr('adminRoleStudent'))}</option><option value="admin">${esc(tr('adminRoleAdmin'))}</option></select></label></div><button class="button small">${esc(tr('adminCreateButton'))}</button></form>
+      <div class="admin-user-list">${users.length ? users.map(user => `<div class="admin-user-row"><div class="admin-user-main">${avatar(user.full_name)}<div><b>${esc(user.full_name)}</b><small>${esc(user.major || '')} · ${esc(user.email)}</small></div></div>${Number(user.user_id) === Number(state.user.user_id) ? `<span class="role-badge">${esc(tr(user.role === 'admin' ? 'adminRoleAdmin' : 'adminRoleStudent'))} · ${esc(tr('you'))}</span>` : `<div class="admin-user-actions"><form class="admin-user-role-form" data-user="${user.user_id}"><label class="sr-only">${esc(tr('adminRole'))}<select name="role"><option value="student"${user.role === 'student' ? ' selected' : ''}>${esc(tr('adminRoleStudent'))}</option><option value="admin"${user.role === 'admin' ? ' selected' : ''}>${esc(tr('adminRoleAdmin'))}</option></select></label><button class="button secondary small">${esc(tr('adminSaveRole'))}</button></form><button class="button ghost small danger" data-action="admin-delete-user" data-id="${user.user_id}">${esc(tr('adminDeleteMember'))}</button></div>`}</div>`).join('') : `<p class="admin-empty">${esc(tr('adminNoUsers'))}</p>`}</div>
+    </section>
+    <section class="panel admin-section"><h2>${esc(tr('reportQueue'))}</h2><div class="admin-report-list">${reports.length ? reports.map(report => `<article class="admin-report"><div><b>${esc(report.post_author)}</b><small>${esc(tr('reportSubmittedBy', { name: report.reporter_name }))} · ${esc(adminDate(report.created_at))}</small><p>${esc(report.post_content)}</p>${report.reason ? `<small>${esc(report.reason)}</small>` : ''}</div><div class="admin-row-actions"><button class="button ghost small" data-action="resolve-report" data-id="${report.report_id}">${esc(tr('resolveReport'))}</button><button class="button small danger" data-action="admin-delete-post" data-id="${report.post_id}">${esc(tr('reportPostAction'))}</button></div></article>`).join('') : `<p class="admin-empty">${esc(tr('reportEmpty'))}</p>`}</div></section>
     <section class="panel admin-section"><h2>${esc(tr('adminEvents'))}</h2><div class="admin-event-list">${events.length ? events.map(item => `<article class="admin-event-row"><div><b>${esc(item.title)}</b><small>${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))} · ${esc(item.host_name)} · ${esc(adminDate(item.starts_at))}</small></div><button class="button ghost small" data-action="admin-delete-event" data-id="${item.event_id}">${esc(tr('adminRemoveEvent'))}</button></article>`).join('') : `<p class="admin-empty">${esc(tr('adminNoEvents'))}</p>`}</div></section>`;
 }
 function notificationMessage(item) {
@@ -488,8 +629,8 @@ function authPage() {
   return `<div class="auth-screen"><section class="auth-aside"><div class="auth-top">${brand()}<div class="auth-tools">${languagePicker('auth-language')}${accessibilityMenu()}</div></div><div class="auth-message"><span class="auth-orbit orbit-one"></span><span class="auth-orbit orbit-two"></span><span class="auth-kicker">✳ &nbsp; ${esc(tr('authKicker'))}</span><h1>${esc(tr('authHeadline')).replace('\n', '<br>')}</h1><p>${esc(tr('authBody'))}</p><div class="auth-bubbles"><span>✳</span><span>↗</span><span>♡</span></div></div><div class="aside-bottom">${esc(tr('authFoot'))}</div></section><section class="auth-main"><form class="auth-card" id="auth-form"><div class="auth-mark">${register ? '✳' : '↗'}</div><h2>${esc(tr(register ? 'joinTitle' : 'loginTitle'))}</h2><p>${esc(tr(register ? 'joinSubtitle' : 'loginSubtitle'))}</p>${register ? `<div class="field"><label for="full_name">${esc(tr('fullName'))}</label><input id="full_name" name="full_name" maxlength="100" required autocomplete="name" placeholder="${esc(tr('yourName'))}"></div><div class="field"><label for="major">${esc(tr('major'))}</label><input id="major" name="major" maxlength="100" required placeholder="${esc(tr('majorExample'))}"></div><div class="field"><label for="faculty">${esc(tr('faculty'))} <span class="muted">(${esc(tr('optional'))})</span></label><input id="faculty" name="faculty" maxlength="100" placeholder="${esc(tr('facultyExample'))}"></div>` : ''}<div class="field"><label for="email">${esc(tr('universityEmail'))}</label><input id="email" name="email" type="email" maxlength="150" required autocomplete="email" placeholder="${esc(tr('emailExample'))}"></div><div class="field"><label for="password">${esc(tr('password'))}</label><input id="password" name="password" type="password" minlength="8" maxlength="200" required autocomplete="${register ? 'new-password' : 'current-password'}" placeholder="${esc(tr('passwordHint'))}"></div><button class="button auth-submit">${esc(tr(register ? 'createAccount' : 'signIn'))}<span aria-hidden="true"> ↗</span></button><div class="account-policy"><span>◷ ${esc(tr('sessionPolicy', { days: state.meta.session_days }))}</span>${register ? `<span>◎ ${esc(tr('accountPolicy', { count: state.meta.max_users }))}</span>` : ''}</div><div class="auth-switch">${esc(tr(register ? 'alreadyAccount' : 'newHere'))} <button class="link-button" type="button" data-action="auth-toggle">${esc(tr(register ? 'loginLink' : 'joinLink'))}</button></div></form></section></div>`;
 }
 function render() {
-  document.documentElement.lang = state.locale;
   state.i18n = messages[state.locale];
+  syncLocalizedDocument();
   applyAccessibility();
   applyTheme();
   if (!state.user) { app.innerHTML = authPage(); return; }
@@ -505,7 +646,7 @@ async function loadSidebar() {
     const stats = document.querySelector('#mini-stats');
     const suggestions = document.querySelector('#suggestions');
     if (stats) stats.innerHTML = `<div class="stat-row"><span>${esc(tr('following'))}</span><strong>${connections.following.length}</strong></div><div class="stat-row"><span>${esc(tr('followers'))}</span><strong>${connections.followers.length}</strong></div>`;
-    if (suggestions) suggestions.innerHTML = result.users.slice(0, 3).map(user => `<div class="student-row">${avatar(user.full_name)}<div class="student-info"><b>${esc(user.full_name)}</b><small>${esc(user.major || 'Student')}</small></div><button class="icon-button" data-action="follow" data-id="${user.user_id}" title="${esc(tr('discover'))}" aria-label="${esc(tr('discover'))}">＋</button></div>`).join('') || `<span class="muted" style="font-size:12px">${esc(tr('peopleKnow'))} ✨</span>`;
+    if (suggestions) suggestions.innerHTML = result.users.slice(0, 3).map(user => `<div class="student-row">${avatar(user.full_name)}<div class="student-info"><b>${esc(user.full_name)}</b><small>${esc(user.major || tr('student'))}</small></div><button class="icon-button" data-action="follow" data-id="${user.user_id}" title="${esc(tr('discover'))}" aria-label="${esc(tr('discover'))}">＋</button></div>`).join('') || `<span class="muted" style="font-size:12px">${esc(tr('peopleKnow'))} ✨</span>`;
   } catch {}
 }
 function updateNotificationBadges() {
@@ -529,7 +670,7 @@ async function loadPage() {
   try {
     state.loading = true;
     if (state.route === 'feed') state.posts = (await api('feed')).posts;
-    else if (state.route === 'discover') state.students = (await api('users?q=' + encodeURIComponent(state.search))).users;
+    else if (state.route === 'discover') state.searchResults = await api('search?q=' + encodeURIComponent(state.search));
     else if (state.route === 'profile') state.profile = await api('users/' + state.profileId);
     else if (state.route === 'connections') state.connections = await api('connections');
     else if (state.route === 'saved') state.posts = (await api('bookmarks')).posts;
@@ -550,7 +691,7 @@ async function loadPage() {
 }
 async function refresh() {
   if (state.route === 'profile') state.profile = await api('users/' + state.profileId);
-  else if (state.route === 'discover') state.students = (await api('users?q=' + encodeURIComponent(state.search))).users;
+  else if (state.route === 'discover') state.searchResults = await api('search?q=' + encodeURIComponent(state.search));
   else if (state.route === 'connections') state.connections = await api('connections');
   else if (state.route === 'saved') state.posts = (await api('bookmarks')).posts;
   else if (state.route === 'events') state.events = (await api('events?kind=event')).events;
@@ -701,9 +842,7 @@ app.addEventListener('click', async event => {
       await refresh();
     }
     if (action === 'delete-event') {
-      const isStudySession = button.dataset.kind === 'study';
-      const fallback = isStudySession ? 'Cancel this study session and remove all RSVPs?' : 'Cancel this event and remove all RSVPs?';
-      if (confirm(state.i18n?.confirmCancelEvent || fallback)) {
+      if (confirm(tr('confirmCancelEvent'))) {
         await api(`events/${button.dataset.id}`, { method: 'DELETE' });
         await refresh();
       }
@@ -770,6 +909,11 @@ app.addEventListener('click', async event => {
       await api(`admin/events/${button.dataset.id}`, { method: 'DELETE' });
       await refresh();
     }
+    if (action === 'admin-delete-user' && confirm(tr('adminDeleteMemberConfirm'))) {
+      await api(`admin/users/${button.dataset.id}`, { method: 'DELETE' });
+      await refresh();
+      toast(tr('adminMemberDeleted'));
+    }
     if (action === 'follow' || action === 'unfollow') {
       const id = button.dataset.id;
       const isFollowing = button.textContent.trim() === tr('following') && action === 'follow';
@@ -788,7 +932,7 @@ app.addEventListener('click', async event => {
 });
 app.addEventListener('submit', async event => {
   const form = event.target;
-  if (!['post-form', 'search-form', 'auth-form', 'event-form', 'admin-settings-form', 'admin-user-search'].includes(form.id) && !form.matches('.comment-form, .edit-post-form')) return;
+  if (!['post-form', 'search-form', 'auth-form', 'event-form', 'admin-settings-form', 'admin-user-search', 'admin-create-user'].includes(form.id) && !form.matches('.comment-form, .edit-post-form, .admin-user-role-form')) return;
   event.preventDefault();
   const values = new FormData(form);
   try {
@@ -804,7 +948,9 @@ app.addEventListener('submit', async event => {
       }) });
       form.reset(); await refresh(); toast(tr('postShared'));
     } else if (form.id === 'search-form') {
-      state.search = String(values.get('q') || '').trim(); await refresh();
+      state.search = String(values.get('q') || '').trim();
+      state.searchResults = { students: [], posts: [], events: [] };
+      await refresh();
     } else if (form.matches('.edit-post-form')) {
       const id = form.dataset.post;
       const update = { content: values.get('content') };
@@ -829,6 +975,15 @@ app.addEventListener('submit', async event => {
     } else if (form.id === 'admin-user-search') {
       state.adminSearch = String(values.get('q') || '').trim();
       await refresh();
+    } else if (form.id === 'admin-create-user') {
+      await api('admin/users', { method: 'POST', body: JSON.stringify(Object.fromEntries(values.entries())) });
+      form.reset();
+      await refresh();
+      toast(tr('adminMemberCreated'));
+    } else if (form.matches('.admin-user-role-form')) {
+      await api(`admin/users/${form.dataset.user}`, { method: 'PUT', body: JSON.stringify({ role: values.get('role') }) });
+      await refresh();
+      toast(tr('adminRoleSaved'));
     } else {
       const id = form.dataset.post;
       await api(`posts/${id}/comments`, { method: 'POST', body: JSON.stringify({ content: values.get('content') }) });

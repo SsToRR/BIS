@@ -1,0 +1,266 @@
+diff --git a/app.js b/app.js
+index d942618..f4ddb45 100644
+--- a/app.js
++++ b/app.js
+@@ -18 +18 @@ const messages = {
+-    eventsNav: 'Events', eventsTitle: 'Campus events', eventsSubtitle: 'Find a campus activity and save your place.', studyNav: 'Study together', studyTitle: 'Study together', studySubtitle: 'Set up a quiet co-working session and invite classmates.', adminNav: 'Admin settings',
++    eventsNav: 'Events', eventsTitle: 'Campus events', eventsSubtitle: 'Find a campus activity and save your place.', studyNav: 'Study together', studyTitle: 'Study together', studySubtitle: 'Set up a quiet co-working session and invite classmates.', adminNav: 'Admin panel',
+@@ -268,2 +298,2 @@ function shell(content) {
+-    <header class="topbar"><div class="topbar-inner">${brand()}<div class="top-actions">${languagePicker()}${accessibilityMenu()}<button class="button ghost small top-profile" data-route="profile" data-id="${profileId}">${esc(tr('profile'))}</button><div class="user-mini">${avatar(state.user.full_name)}<span class="name">${esc(state.user.full_name)}</span></div><button class="icon-button" data-action="logout" title="${esc(tr('logout'))}" aria-label="${esc(tr('logout'))}">↪</button></div></div></header>
+-    <div class="layout"><aside class="side-card"><div class="side-group">${navLink('feed', '⌂', tr('home'))}${navLink('discover', '⌕', tr('discover'))}${navLink('events', '◷', tr('eventsNav'))}${navLink('study', '▦', tr('studyNav'))}${navLink('saved', '▣', tr('savedNav'))}${navLink('connections', '♡', tr('connections'))}</div><div class="sidebar-label">${esc(tr('campus'))}</div><button class="side-link${state.route === 'profile' && Number(state.profileId) === Number(profileId) ? ' active' : ''}" data-route="profile" data-id="${profileId}"><span class="ico" aria-hidden="true">◉</span>${esc(tr('profile'))}</button>${navLink('admin', '⚙', tr('adminNav'))}<div class="sidebar-label">${esc(tr('account'))}</div><button class="side-link" data-action="logout"><span class="ico" aria-hidden="true">↪</span>${esc(tr('logout'))}</button><div class="sidebar-note"><span class="online-dot"></span>${esc(tr('communityEyebrow'))}</div></aside>
++    <header class="topbar"><div class="topbar-inner">${brand()}<div class="top-actions">${languagePicker()}${accessibilityMenu()}<button class="notification-button" data-route="notifications" aria-label="${esc(tr('notifications'))}">${esc(tr('notifications'))}${notificationBadge}</button><button class="button ghost small top-profile" data-route="profile" data-id="${profileId}">${esc(tr('profile'))}</button><div class="user-mini">${avatar(state.user.full_name)}<span class="name">${esc(state.user.full_name)}</span></div><button class="icon-button" data-action="logout" title="${esc(tr('logout'))}" aria-label="${esc(tr('logout'))}">↪</button></div></div></header>
++    <div class="layout"><aside class="side-card"><div class="side-group">${navLink('feed', '⌂', tr('home'))}${navLink('discover', '⌕', tr('discover'))}${navLink('events', '◷', tr('eventsNav'))}${navLink('study', '▦', tr('studyNav'))}${navLink('saved', '▣', tr('savedNav'))}${navLink('connections', '♡', tr('connections'))}${navLink('notifications', '<span class="notification-nav-icon"></span>', tr('notifications'))}</div><div class="sidebar-label">${esc(tr('campus'))}</div><button class="side-link${state.route === 'profile' && Number(state.profileId) === Number(profileId) ? ' active' : ''}" data-route="profile" data-id="${profileId}"><span class="ico" aria-hidden="true">◉</span>${esc(tr('profile'))}</button>${state.user.role === 'admin' ? navLink('admin', '⚙', tr('adminNav')) : ''}<div class="sidebar-label">${esc(tr('account'))}</div><button class="side-link" data-action="logout"><span class="ico" aria-hidden="true">↪</span>${esc(tr('logout'))}</button><div class="sidebar-note"><span class="online-dot"></span>${esc(tr('communityEyebrow'))}</div></aside>
+@@ -272 +302 @@ function shell(content) {
+-    </div><nav class="mobile-nav" aria-label="Campus navigation"><button data-route="feed"${state.route === 'feed' ? ' aria-current="page"' : ''}><span>⌂</span>${esc(tr('home'))}</button><button data-route="discover"${state.route === 'discover' ? ' aria-current="page"' : ''}><span>⌕</span>${esc(tr('discover'))}</button><button data-route="events"${state.route === 'events' ? ' aria-current="page"' : ''}><span>◷</span>${esc(tr('eventsNav'))}</button><button data-route="study"${state.route === 'study' ? ' aria-current="page"' : ''}><span>▦</span>${esc(tr('studyNav'))}</button><button data-route="saved"${state.route === 'saved' ? ' aria-current="page"' : ''}><span>▣</span>${esc(tr('savedNav'))}</button><button data-route="connections"${state.route === 'connections' ? ' aria-current="page"' : ''}><span>♡</span>${esc(tr('connections'))}</button><button data-route="profile" data-id="${profileId}"${state.route === 'profile' ? ' aria-current="page"' : ''}><span>◉</span>${esc(tr('profile'))}</button>${`<button data-route="admin"${state.route === 'admin' ? ' aria-current="page"' : ''}><span>⚙</span>${esc(tr('adminNav'))}</button>`}</nav></div>`;
++    </div><nav class="mobile-nav" aria-label="Campus navigation"><button data-route="feed"${state.route === 'feed' ? ' aria-current="page"' : ''}><span>⌂</span>${esc(tr('home'))}</button><button data-route="discover"${state.route === 'discover' ? ' aria-current="page"' : ''}><span>⌕</span>${esc(tr('discover'))}</button><button data-route="events"${state.route === 'events' ? ' aria-current="page"' : ''}><span>◷</span>${esc(tr('eventsNav'))}</button><button data-route="study"${state.route === 'study' ? ' aria-current="page"' : ''}><span>▦</span>${esc(tr('studyNav'))}</button><button data-route="saved"${state.route === 'saved' ? ' aria-current="page"' : ''}><span>▣</span>${esc(tr('savedNav'))}</button><button data-route="notifications"${state.route === 'notifications' ? ' aria-current="page"' : ''}><span class="notification-nav-icon" aria-hidden="true"></span>${esc(tr('notifications'))}${notificationBadge}</button><button data-route="profile" data-id="${profileId}"${state.route === 'profile' ? ' aria-current="page"' : ''}><span>◉</span>${esc(tr('profile'))}</button>${state.user.role === 'admin' ? `<button data-route="admin"${state.route === 'admin' ? ' aria-current="page"' : ''}><span>⚙</span>${esc(tr('adminNav'))}</button>` : ''}</nav></div>`;
+@@ -293 +324 @@ function postCard(p){
+-    <div class="post-actions"><button class="action ${p.liked_by_me ? 'on' : ''}" data-action="like" data-id="${p.post_id}" aria-pressed="${Boolean(p.liked_by_me)}">${p.liked_by_me ? '♥' : '♡'} ${likedLabel}</button><button class="action" data-action="focus-comment" data-id="${p.post_id}">◌ ${label('comment')}</button><button class="action save-action ${p.saved_by_me ? 'on' : ''}" data-action="bookmark" data-id="${p.post_id}" aria-pressed="${Boolean(p.saved_by_me)}">${p.saved_by_me ? '▣' : '♧'} ${savedLabel}</button>
++    <div class="post-actions"><button class="action ${p.liked_by_me ? 'on' : ''}" data-action="like" data-id="${p.post_id}" aria-pressed="${Boolean(p.liked_by_me)}">${p.liked_by_me ? '♥' : '♡'} ${likedLabel}</button><button class="action" data-action="focus-comment" data-id="${p.post_id}">◌ ${label('comment')}</button><button class="action save-action ${p.saved_by_me ? 'on' : ''}" data-action="bookmark" data-id="${p.post_id}" aria-pressed="${Boolean(p.saved_by_me)}">${p.saved_by_me ? '▣' : '♧'} ${savedLabel}</button>${!owner ? `<button class="action report-action" data-action="report-post" data-id="${p.post_id}">${esc(label('reportPost'))}</button>` : ''}
+@@ -329 +360 @@ function profilePage() {
+-  return `${heading(tr('profileTitle'), tr('profileSubtitle'))}<section class="profile-card">${avatar(user.full_name, true)}<div class="profile-copy"><h2>${esc(user.full_name)} ${profile.is_me ? `<span class="muted profile-you">(${esc(tr('you'))})</span>` : ''}</h2><p>${esc(user.major || tr('student'))}${user.faculty ? ` · ${esc(user.faculty)}` : ''}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}</div><div class="profile-stats"><span><strong>${Number(profile.follower_count) || 0}</strong>${esc(tr('followers'))}</span><span><strong>${Number(profile.following_count) || 0}</strong>${esc(tr('following'))}</span></div>${!profile.is_me ? `<button class="button ${profile.followed_by_me ? 'secondary' : ''}" data-action="follow" data-id="${user.user_id}">${profile.followed_by_me ? esc(tr('following')) : esc(tr('follow'))}</button>` : ''}</section><div class="section-heading"><h2>${esc(tr('posts'))}</h2></div><section class="feed">${profile.posts.length ? profile.posts.map(postCard).join('') : empty('◌', tr('noPosts'), tr('noPostsBody'))}</section>`;
++  return `${heading(tr('profileTitle'), tr('profileSubtitle'))}<section class="profile-card">${avatar(user.full_name, true)}<div class="profile-copy"><h2>${esc(user.full_name)} ${profile.is_me ? `<span class="muted profile-you">(${esc(tr('you'))})</span>` : ''}${profile.is_me && state.user.role === 'admin' ? '<span class="role-badge">Admin</span>' : ''}</h2><p>${esc(user.major || tr('student'))}${user.faculty ? ` · ${esc(user.faculty)}` : ''}</p>${user.bio ? `<p class="profile-bio">${esc(user.bio)}</p>` : ''}${profile.is_me && state.user.role === 'admin' ? `<button class="button secondary small" data-route="admin">${esc(tr('adminNav'))}</button>` : ''}</div><div class="profile-stats"><span><strong>${Number(profile.follower_count) || 0}</strong>${esc(tr('followers'))}</span><span><strong>${Number(profile.following_count) || 0}</strong>${esc(tr('following'))}</span></div>${!profile.is_me ? `<button class="button ${profile.followed_by_me ? 'secondary' : ''}" data-action="follow" data-id="${user.user_id}">${profile.followed_by_me ? esc(tr('following')) : esc(tr('follow'))}</button>` : ''}</section><div class="section-heading"><h2>${esc(tr('posts'))}</h2></div><section class="feed">${profile.posts.length ? profile.posts.map(postCard).join('') : empty('◌', tr('noPosts'), tr('noPostsBody'))}</section>`;
+@@ -370,2 +402,24 @@ function adminPage() {
+-  if (!state.adminSettings) return `${heading(tr('adminTitle'), tr('adminSubtitle'))}<section class="panel">Loading…</section>`;
+-  return `${heading(tr('adminTitle'), tr('adminSubtitle'))}<form class="panel admin-form" id="admin-settings-form"><h2>${esc(tr('accountCapacity'))}</h2><p>${esc(tr('currentStudents', { count: state.adminSettings.registered_users }))}</p><label>${esc(tr('accountCapacity'))}<input type="number" name="max_users" min="${Math.max(1, state.adminSettings.registered_users)}" max="1000000" value="${state.adminSettings.max_users}" required></label><button class="button">${esc(tr('saveCapacity'))}</button></form>`;
++  if (!state.adminSettings || !state.adminData) return `${heading(tr('adminTitle'), tr('adminSubtitle'))}<section class="panel">Loading…</section>`;
++  const overview = state.adminData.overview;
++  const users = state.adminData.users;
++  const reports = state.adminData.reports;
++  const events = state.adminData.events;
++  const dateLocale = state.locale === 'kk' ? 'kk-KZ' : state.locale === 'ru' ? 'ru-RU' : 'en';
++  const adminDate = value => new Intl.DateTimeFormat(dateLocale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
++  return `${heading(tr('adminTitle'), tr('adminSubtitle'))}
++    <section class="admin-stats panel"><h2>${esc(tr('adminOverview'))}</h2><div class="admin-stat-grid"><div><b>${overview.users}</b><span>${esc(tr('adminUserCount'))}</span></div><div><b>${overview.posts}</b><span>${esc(tr('adminPostCount'))}</span></div><div><b>${overview.events}</b><span>${esc(tr('adminEventCount'))}</span></div><div><b>${overview.open_reports}</b><span>${esc(tr('adminReportCount'))}</span></div></div></section>
++    <form class="panel admin-form" id="admin-settings-form"><h2>${esc(tr('accountCapacity'))}</h2><p>${esc(tr('currentStudents', { count: state.adminSettings.registered_users }))}</p><label>${esc(tr('accountCapacity'))}<input type="number" name="max_users" min="${Math.max(1, state.adminSettings.registered_users)}" max="1000000" value="${state.adminSettings.max_users}" required></label><button class="button">${esc(tr('saveCapacity'))}</button></form>
++    <section class="panel admin-section"><h2>${esc(tr('adminUsers'))}</h2><form class="admin-search" id="admin-user-search"><input name="q" value="${esc(state.adminSearch)}" placeholder="${esc(tr('adminSearch'))}" aria-label="${esc(tr('adminSearch'))}"><button class="button secondary small">${esc(tr('search'))}</button></form><div class="admin-user-list">${users.length ? users.map(user => `<div class="admin-user-row"><div class="admin-user-main">${avatar(user.full_name)}<div><b>${esc(user.full_name)}</b><small>${esc(user.major)} · ${esc(user.email)}</small></div></div><span class="role-badge">${esc(user.role)}</span></div>`).join('') : `<p class="admin-empty">${esc(tr('adminNoUsers'))}</p>`}</div></section>
++    <section class="panel admin-section"><h2>${esc(tr('reportQueue'))}</h2><div class="admin-report-list">${reports.length ? reports.map(report => `<article class="admin-report"><div><b>${esc(report.post_author)}</b><small>Reported by ${esc(report.reporter_name)} · ${esc(adminDate(report.created_at))}</small><p>${esc(report.post_content)}</p>${report.reason ? `<small>${esc(report.reason)}</small>` : ''}</div><div class="admin-row-actions"><button class="button ghost small" data-action="resolve-report" data-id="${report.report_id}">${esc(tr('resolveReport'))}</button><button class="button small danger" data-action="admin-delete-post" data-id="${report.post_id}">${esc(tr('reportPostAction'))}</button></div></article>`).join('') : `<p class="admin-empty">${esc(tr('reportEmpty'))}</p>`}</div></section>
++    <section class="panel admin-section"><h2>${esc(tr('adminEvents'))}</h2><div class="admin-event-list">${events.length ? events.map(item => `<article class="admin-event-row"><div><b>${esc(item.title)}</b><small>${esc(tr(item.kind === 'study' ? 'studyNav' : 'eventsNav'))} · ${esc(item.host_name)} · ${esc(adminDate(item.starts_at))}</small></div><button class="button ghost small" data-action="admin-delete-event" data-id="${item.event_id}">${esc(tr('adminRemoveEvent'))}</button></article>`).join('') : `<p class="admin-empty">${esc(tr('adminNoEvents'))}</p>`}</div></section>`;
++}
++function notificationMessage(item) {
++  const keys = { like: 'notificationLike', comment: 'notificationComment', follow: 'notificationFollow', rsvp: 'notificationRsvp' };
++  return tr(keys[item.kind] || 'notifications', { name: item.actor_name });
++}
++function notificationPage() {
++  const rows = state.notifications;
++  return `${heading(tr('notifications'), tr('noNotificationsBody'))}<div class="notification-page-tools"><button class="button secondary small" data-action="mark-notifications-read">${esc(tr('markAllRead'))}</button></div><section class="notification-list">${rows.length ? rows.map(item => `<button class="notification-row${item.read_at ? '' : ' unread'}" data-action="open-notification" data-id="${item.notification_id}" data-kind="${item.kind}" data-post="${item.post_id || ''}" data-event="${item.event_id || ''}" data-actor="${item.actor_id || ''}"><span class="notification-marker" aria-hidden="true"></span><span class="notification-copy"><b>${esc(notificationMessage(item))}</b><small>${esc(date(item.created_at))}${item.post_content ? ` · ${esc(item.post_content.slice(0, 100))}` : ''}${item.event_title ? ` · ${esc(item.event_title)}` : ''}</small></span></button>`).join('') : empty('•', tr('noNotifications'), tr('noNotificationsBody'))}</section>`;
++}
++function singlePostPage() {
++  return `${heading(tr('postDetailTitle'), tr('postDetailSubtitle'))}<section class="feed">${state.singlePost ? postCard(state.singlePost) : empty('◌', tr('noPosts'), tr('noPostsBody'))}</section>`;
+@@ -382 +437 @@ function render() {
+-  const content = state.route === 'discover' ? discoverPage() : state.route === 'profile' ? profilePage() : state.route === 'connections' ? connectionsPage() : state.route === 'saved' ? savedPage() : state.route === 'events' ? eventsPage() : state.route === 'study' ? studyPage() : state.route === 'admin' ? adminPage() : feedPage();
++  const content = state.route === 'discover' ? discoverPage() : state.route === 'profile' ? profilePage() : state.route === 'connections' ? connectionsPage() : state.route === 'saved' ? savedPage() : state.route === 'events' ? eventsPage() : state.route === 'study' ? studyPage() : state.route === 'admin' ? adminPage() : state.route === 'notifications' ? notificationPage() : state.route === 'post' ? singlePostPage() : feedPage();
+@@ -406 +469,14 @@ async function loadPage() {
+-    else if (state.route === 'admin' && state.user.role === 'admin') state.adminSettings = await api('admin/settings');
++    else if (state.route === 'post') state.singlePost = (await api('posts/' + state.profileId)).post;
++    else if (state.route === 'notifications') {
++      const result = await api('notifications');
++      state.notifications = result.notifications;
++      state.notificationUnread = result.unread_count;
++      if (state.notificationUnread) await api('notifications/read-all', { method: 'POST' });
++      state.notificationUnread = 0;
++      state.notifications = state.notifications.map(item => ({ ...item, read_at: item.read_at || new Date().toISOString() }));
++    }
++    else if (state.route === 'admin' && state.user.role === 'admin') {
++      const [settings, overview, users, reports, events] = await Promise.all([api('admin/settings'), api('admin/overview'), api('admin/users?q=' + encodeURIComponent(state.adminSearch)), api('admin/reports'), api('admin/events')]);
++      state.adminSettings = settings;
++      state.adminData = { overview, users: users.users, reports: reports.reports, events: events.events };
++    }
+@@ -420 +496,11 @@ async function refresh() {
+-  else if (state.route === 'admin' && state.user.role === 'admin') state.adminSettings = await api('admin/settings');
++  else if (state.route === 'post') state.singlePost = (await api('posts/' + state.profileId)).post;
++  else if (state.route === 'notifications') {
++    const result = await api('notifications');
++    state.notifications = result.notifications;
++    state.notificationUnread = result.unread_count;
++  }
++  else if (state.route === 'admin' && state.user.role === 'admin') {
++    const [settings, overview, users, reports, events] = await Promise.all([api('admin/settings'), api('admin/overview'), api('admin/users?q=' + encodeURIComponent(state.adminSearch)), api('admin/reports'), api('admin/events')]);
++    state.adminSettings = settings;
++    state.adminData = { overview, users: users.users, reports: reports.reports, events: events.events };
++  }
+@@ -490,0 +629,34 @@ app.addEventListener('click', async event => {
++    if (action === 'report-post' && confirm(tr('reportConfirm'))) {
++      await api(`posts/${button.dataset.id}/report`, { method: 'POST', body: JSON.stringify({ reason: '' }) });
++      toast(tr('reportSent'));
++    }
++    if (action === 'mark-notifications-read') {
++      await api('notifications/read-all', { method: 'POST' });
++      state.notificationUnread = 0;
++      state.notifications = state.notifications.map(item => ({ ...item, read_at: item.read_at || new Date().toISOString() }));
++      render();
++    }
++    if (action === 'open-notification') {
++      await api(`notifications/${button.dataset.id}/read`, { method: 'POST' });
++      const postId = Number(button.dataset.post);
++      const eventId = Number(button.dataset.event);
++      const actorId = Number(button.dataset.actor);
++      const notification = state.notifications.find(item => Number(item.notification_id) === Number(button.dataset.id));
++      if (notification && !notification.read_at) state.notificationUnread = Math.max(0, state.notificationUnread - 1);
++      if (postId) go('post', postId);
++      else if (eventId) go(notification?.event_kind === 'study' ? 'study' : 'events');
++      else if (actorId) go('profile', actorId);
++      else await refresh();
++    }
++    if (action === 'resolve-report') {
++      await api(`admin/reports/${button.dataset.id}/resolve`, { method: 'POST' });
++      await refresh();
++    }
++    if (action === 'admin-delete-post' && confirm(tr('deleteConfirm'))) {
++      await api(`admin/posts/${button.dataset.id}`, { method: 'DELETE' });
++      await refresh();
++    }
++    if (action === 'admin-delete-event' && confirm(tr('confirmCancelEvent'))) {
++      await api(`admin/events/${button.dataset.id}`, { method: 'DELETE' });
++      await refresh();
++    }
+@@ -530 +707 @@ app.addEventListener('submit', async event => {
+-  if (!['post-form', 'search-form', 'auth-form', 'event-form', 'admin-settings-form'].includes(form.id) && !form.matches('.comment-form, .edit-post-form')) return;
++  if (!['post-form', 'search-form', 'auth-form', 'event-form', 'admin-settings-form', 'admin-user-search'].includes(form.id) && !form.matches('.comment-form, .edit-post-form')) return;
+@@ -558,0 +741,3 @@ app.addEventListener('submit', async event => {
++    } else if (form.id === 'admin-user-search') {
++      state.adminSearch = String(values.get('q') || '').trim();
++      await refresh();
+diff --git a/server.js b/server.js
+index e8ae15c..2efd11b 100644
+--- a/server.js
++++ b/server.js
+@@ -340,0 +371,71 @@ async function api(req, res, url) {
++  if (method === 'GET' && route === 'notifications') {
++    const unread = await one('SELECT COUNT(*) AS count FROM notifications WHERE recipient_id=? AND read_at IS NULL', me.user_id);
++    if (url.searchParams.get('summary') === '1') return json(res, 200, { unread_count: Number(unread.count), notifications: [] });
++    const rows = await q('SELECT n.notification_id,n.actor_id,n.kind,n.post_id,n.event_id,n.created_at,n.read_at,u.full_name AS actor_name,p.content AS post_content,e.title AS event_title,e.kind AS event_kind FROM notifications n JOIN users u ON u.user_id=n.actor_id LEFT JOIN posts p ON p.post_id=n.post_id LEFT JOIN events e ON e.event_id=n.event_id WHERE n.recipient_id=? ORDER BY n.created_at DESC LIMIT 60', me.user_id);
++    return json(res, 200, { unread_count: Number(unread.count), notifications: rows.map((row) => ({ ...row, notification_id: Number(row.notification_id), post_id: row.post_id == null ? null : Number(row.post_id), event_id: row.event_id == null ? null : Number(row.event_id) })) });
++  }
++
++  if (method === 'POST' && route === 'notifications/read-all') {
++    await run('UPDATE notifications SET read_at=? WHERE recipient_id=? AND read_at IS NULL', new Date().toISOString(), me.user_id);
++    return json(res, 200, { ok: true });
++  }
++
++  if (/^notifications\/\d+\/read$/.test(route) && method === 'POST') {
++    const id = Number(parts[1]);
++    await run('UPDATE notifications SET read_at=? WHERE notification_id=? AND recipient_id=? AND read_at IS NULL', new Date().toISOString(), id, me.user_id);
++    return json(res, 200, { ok: true });
++  }
++
++  if (method === 'GET' && route === 'admin/overview') {
++    requireAdmin(me);
++    const [users, posts, events, reports] = await Promise.all([
++      one('SELECT COUNT(*) AS count FROM users'),
++      one('SELECT COUNT(*) AS count FROM posts'),
++      one('SELECT COUNT(*) AS count FROM events'),
++      one("SELECT COUNT(*) AS count FROM post_reports WHERE status='open'"),
++    ]);
++    return json(res, 200, { users: Number(users.count), posts: Number(posts.count), events: Number(events.count), open_reports: Number(reports.count) });
++  }
++
++  if (method === 'GET' && route === 'admin/users') {
++    requireAdmin(me);
++    const search = '%' + String(url.searchParams.get('q') || '').trim().slice(0, 100) + '%';
++    const users = await q('SELECT user_id,full_name,email,major,faculty,role,created_at FROM users WHERE full_name LIKE ? OR email LIKE ? OR major LIKE ? ORDER BY full_name LIMIT 100', search, search, search);
++    return json(res, 200, { users: users.map((user) => ({ ...user, user_id: Number(user.user_id) })) });
++  }
++
++  if (method === 'GET' && route === 'admin/reports') {
++    requireAdmin(me);
++    const reports = await q('SELECT r.report_id,r.post_id,r.reason,r.status,r.created_at,p.content AS post_content,p.user_id AS post_author_id,author.full_name AS post_author,reporter.full_name AS reporter_name FROM post_reports r JOIN posts p ON p.post_id=r.post_id JOIN users author ON author.user_id=p.user_id JOIN users reporter ON reporter.user_id=r.reporter_id WHERE r.status=\'open\' ORDER BY r.created_at DESC LIMIT 100');
++    return json(res, 200, { reports: reports.map((report) => ({ ...report, report_id: Number(report.report_id), post_id: Number(report.post_id), post_author_id: Number(report.post_author_id) })) });
++  }
++
++  if (method === 'POST' && /^admin\/reports\/\d+\/resolve$/.test(route)) {
++    requireAdmin(me);
++    const id = Number(parts[2]);
++    await run("UPDATE post_reports SET status='resolved',resolved_at=? WHERE report_id=? AND status='open'", new Date().toISOString(), id);
++    return json(res, 200, { ok: true });
++  }
++
++  if (method === 'GET' && route === 'admin/events') {
++    requireAdmin(me);
++    const events = await q('SELECT e.event_id,e.user_id,e.kind,e.title,e.location,e.starts_at,e.capacity,u.full_name AS host_name FROM events e JOIN users u ON u.user_id=e.user_id ORDER BY e.starts_at DESC LIMIT 100');
++    return json(res, 200, { events: events.map((event) => ({ ...event, event_id: Number(event.event_id), user_id: Number(event.user_id), capacity: Number(event.capacity) })) });
++  }
++
++  if (method === 'DELETE' && /^admin\/posts\/\d+$/.test(route)) {
++    requireAdmin(me);
++    const id = Number(parts[2]);
++    if (!await one('SELECT post_id FROM posts WHERE post_id=?', id)) fail(404, 'Post not found.');
++    await run('DELETE FROM posts WHERE post_id=?', id);
++    return json(res, 200, { ok: true });
++  }
++
++  if (method === 'DELETE' && /^admin\/events\/\d+$/.test(route)) {
++    requireAdmin(me);
++    const id = Number(parts[2]);
++    if (!await one('SELECT event_id FROM events WHERE event_id=?', id)) fail(404, 'Event not found.');
++    await run('DELETE FROM events WHERE event_id=?', id);
++    return json(res, 200, { ok: true });
++  }
++
+@@ -452,0 +596,11 @@ async function api(req, res, url) {
++  if (/^posts\/\d+\/report$/.test(route) && method === 'POST') {
++    const id = Number(parts[1]);
++    const post = await one('SELECT user_id FROM posts WHERE post_id=?', id);
++    if (!post) fail(404, 'Post not found.');
++    if (Number(post.user_id) === Number(me.user_id)) fail(400, 'You cannot report your own post.');
++    const b = await body(req);
++    const reason = text(b.reason, 'Reason', 250, { optional: true });
++    await run('INSERT OR IGNORE INTO post_reports(post_id,reporter_id,reason,created_at) VALUES(?,?,?,?)', id, me.user_id, reason, new Date().toISOString());
++    return json(res, 201, { reported: true });
++  }
++
+diff --git a/database/schema.sql b/database/schema.sql
+index 98f1c0c..84d9ff2 100644
+--- a/database/schema.sql
++++ b/database/schema.sql
+@@ -76,0 +79,20 @@ CREATE TABLE IF NOT EXISTS app_settings (
++CREATE TABLE IF NOT EXISTS notifications (
++  notification_id INTEGER PRIMARY KEY AUTOINCREMENT,
++  recipient_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  actor_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  kind TEXT NOT NULL CHECK(kind IN ('like','comment','follow','rsvp')),
++  post_id INTEGER REFERENCES posts(post_id) ON DELETE CASCADE,
++  event_id INTEGER REFERENCES events(event_id) ON DELETE CASCADE,
++  created_at TEXT NOT NULL,
++  read_at TEXT
++);
++CREATE TABLE IF NOT EXISTS post_reports (
++  report_id INTEGER PRIMARY KEY AUTOINCREMENT,
++  post_id INTEGER NOT NULL REFERENCES posts(post_id) ON DELETE CASCADE,
++  reporter_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  reason TEXT NOT NULL DEFAULT '',
++  status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved')),
++  created_at TEXT NOT NULL,
++  resolved_at TEXT,
++  UNIQUE(reporter_id, post_id)
++);
+@@ -84,0 +107,2 @@ CREATE INDEX IF NOT EXISTS idx_event_rsvps_queue ON event_rsvps(event_id, rsvp_i
++CREATE INDEX IF NOT EXISTS idx_notifications_recipient_created ON notifications(recipient_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_post_reports_status_created ON post_reports(status, created_at DESC);
+diff --git a/database/schema.postgres.sql b/database/schema.postgres.sql
+index 4a1cae2..0c6c904 100644
+--- a/database/schema.postgres.sql
++++ b/database/schema.postgres.sql
+@@ -76,0 +79,20 @@ CREATE TABLE IF NOT EXISTS app_settings (
++CREATE TABLE IF NOT EXISTS notifications (
++  notification_id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
++  recipient_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  actor_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  kind TEXT NOT NULL CHECK(kind IN ('like','comment','follow','rsvp')),
++  post_id INTEGER REFERENCES posts(post_id) ON DELETE CASCADE,
++  event_id INTEGER REFERENCES events(event_id) ON DELETE CASCADE,
++  created_at TEXT NOT NULL,
++  read_at TEXT
++);
++CREATE TABLE IF NOT EXISTS post_reports (
++  report_id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
++  post_id INTEGER NOT NULL REFERENCES posts(post_id) ON DELETE CASCADE,
++  reporter_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
++  reason TEXT NOT NULL DEFAULT '',
++  status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','resolved')),
++  created_at TEXT NOT NULL,
++  resolved_at TEXT,
++  UNIQUE(reporter_id, post_id)
++);
+@@ -84,0 +107,2 @@ CREATE INDEX IF NOT EXISTS idx_event_rsvps_queue ON event_rsvps(event_id, rsvp_i
++CREATE INDEX IF NOT EXISTS idx_notifications_recipient_created ON notifications(recipient_id, created_at DESC);
++CREATE INDEX IF NOT EXISTS idx_post_reports_status_created ON post_reports(status, created_at DESC);

@@ -10,9 +10,9 @@ Use the parts in this order. Each section describes the feature assigned to that
 
 “I added a Study together page for small co-working sessions. A student can post a topic, place, time, and number of seats, then classmates can join the session. The page shows who is attending and how many places remain. The same unique registration and waiting-list behavior keeps each study group within its seat limit.”
 
-## Aidaruly Ali — Capacity settings for all users
+## Aidaruly Ali — Admin access and member management
 
-“I made the campus account limit adjustable from the app. Every user can open Admin settings and change the maximum. Existing accounts receive administrator access when the server starts, and new accounts have it from registration. The limit is stored in the database, so it continues to apply after a restart.”
+“I separated student and administrator access. New accounts are students by default, while the configured admin accounts can use the protected Admin panel. Admins can create members, search the member directory, change roles, remove accounts, and set the campus account limit. The server checks the role on every admin request.”
 
 ## Khurshitova Nazgul — Accessibility and phone layout
 

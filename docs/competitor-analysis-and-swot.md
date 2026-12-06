@@ -14,13 +14,12 @@ We compared Campus with the three tools students of our university already use f
 
 | Strengths | Weaknesses |
 |---|---|
-| All core functions work and 54 automated tests pass. Three interface languages. Runs locally with only Node.js and one SQLite file. Deployed on Vercel with a Postgres database. | Every account has the admin role now, so roles are not separated. Search covers only students. Photos are stored as text inside the database. Most code was first produced with AI tools and pushed from one account until week 13, so not every member knows every part equally well. No password reset and no email check. |
+| Campus feed, events, study sessions, and three interface languages. Runs locally with Node.js and SQLite; hosted deployment uses Postgres. | Search uses keyword matching without advanced filters. Photos are stored as text in the database. There is no password reset or email verification. Some earlier project code was pushed from one account, so team members need to prepare to explain the whole system. |
 
 | Opportunities | Threats |
 |---|---|
-| A real campus need for events and study groups. Registration could be limited to the university email domain. Search can be extended to posts and events. Notifications can bring students back to the site. | Students already use Telegram and Instagram and may not move. Harmful content needs moderators. We are responsible for personal data. Free hosting plans have limits. Post translation depends on the outside service MyMemory. |
+| A real campus need for events and study groups. Registration could be limited to the university email domain. Advanced search filters could improve discovery. Notifications can bring students back to the site. | Students already use Telegram and Instagram and may not move. Harmful content needs moderators. We are responsible for personal data. Free hosting plans have limits. Post translation depends on the outside service MyMemory. |
 
 ## Decision that follows
 
-We do not try to replace messengers. We keep the scope small: one campus, a feed, search, events and study sessions.
-Before the final exam we fix the two weaknesses that affect the demo most: separate the admin role from students, and extend search to posts and events.
+We do not try to replace messengers. We keep the scope small: one campus, a feed, search, events and study sessions. The app separates student and admin roles and searches across students, posts, and events; future work can add domain-restricted registration and advanced filters.

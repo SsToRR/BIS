@@ -15,6 +15,9 @@ const positiveSetting = (value, fallback, max) => {
 };
 const SESSION_DAYS = positiveSetting(process.env.SESSION_DAYS, 30, 365);
 const MAX_USERS = positiveSetting(process.env.MAX_USERS, 500, 1000000);
+const defaultAdminEmails = 'm_ibrayev@kbtu.kz,nu_salamat@kbtu.kz';
+const adminEmailSetting = String(process.env.ADMIN_EMAILS || '').trim() || defaultAdminEmails;
+const ADMIN_EMAILS = new Set(adminEmailSetting.split(',').map(email => email.trim().toLowerCase()).filter(Boolean));
 const MAX_BODY_LENGTH = 20_000;
 const MAX_POST_IMAGE_BYTES = 1_400_000;
 const MAX_POST_BODY_LENGTH = 2_000_000;
@@ -45,6 +48,29 @@ function toPostgresSql(statement) {
   }
   let index = 0;
   return text.replace(/\?/g, () => `$${++index}`);
+}
+
+async function rawOne(statement, ...args) {
+  if (!usePostgres) return db.prepare(statement).get(...args);
+  const result = await sql.query(toPostgresSql(statement), args);
+  const rows = Array.isArray(result) ? result : result.rows;
+  return rows[0];
+}
+
+async function rawRun(statement, ...args) {
+  if (!usePostgres) return db.prepare(statement).run(...args);
+  const result = await sql.query(toPostgresSql(statement), args);
+  return { changes: Array.isArray(result) ? result.length : result.rowCount || 0 };
+}
+
+async function initializeUserRoles() {
+  const initialized = await rawOne('SELECT setting_value FROM app_settings WHERE setting_key=?', 'roles_initialized');
+  if (!initialized) {
+    await rawRun("UPDATE users SET role='student' WHERE role<>'student'");
+    for (const email of ADMIN_EMAILS) await rawRun("UPDATE users SET role='admin' WHERE lower(email)=?", email);
+    await rawRun('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)', 'roles_initialized', '1');
+  }
+  for (const email of ADMIN_EMAILS) await rawRun("UPDATE users SET role='admin' WHERE lower(email)=?", email);
 }
 
 function migrateSqlitePosts(schema) {
@@ -110,16 +136,16 @@ async function ensureSchema() {
                 ADD CONSTRAINT posts_content_or_photo CHECK(length(content) <= 2000 AND (content <> '' OR image_data <> ''));
             END IF;
           END $$`, []);
-        await sql.query('UPDATE users SET role=\'admin\' WHERE role<>\'admin\'', []);
+        await sql.query("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'student'", []);
         await sql.query(toPostgresSql('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)'), ['max_users', String(MAX_USERS)]);
       } else {
         db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;');
         const schema = fs.readFileSync(path.join(ROOT, 'database', 'schema.sql'), 'utf8');
         db.exec(schema);
         migrateSqlitePosts(schema);
-        db.prepare("UPDATE users SET role='admin' WHERE role<>'admin'").run();
         db.prepare('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)').run('max_users', String(MAX_USERS));
       }
+      await initializeUserRoles();
     })().catch((error) => {
       schemaPromise = null;
       throw error;
@@ -371,7 +397,8 @@ async function api(req, res, url) {
     if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
     const salt = crypto.randomBytes(16).toString('hex');
     const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, text(b.faculty, 'Faculty', 100, { optional: true }), '', 'admin', new Date().toISOString());
+    const role = ADMIN_EMAILS.has(email) ? 'admin' : 'student';
+    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, text(b.faculty, 'Faculty', 100, { optional: true }), '', role, new Date().toISOString());
     const userId = Number(inserted.user_id);
     await createSession(userId, res);
     return json(res, 201, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', userId)) });
@@ -400,6 +427,34 @@ async function api(req, res, url) {
   }
 
   const me = await requireUser(req);
+  if (method === 'GET' && route === 'search') {
+    const term = String(url.searchParams.get('q') || '').trim().slice(0, 100).toLowerCase();
+    if (!term) return json(res, 200, { students: [], posts: [], events: [] });
+    const pattern = `%${term}%`;
+    const [students, postRows, eventRows] = await Promise.all([
+      q(`SELECT u.user_id,u.full_name,u.major,u.faculty,u.bio,
+        (SELECT COUNT(*) FROM follows f WHERE f.following_id=u.user_id) AS follower_count,
+        EXISTS(SELECT 1 FROM follows f WHERE f.follower_id=? AND f.following_id=u.user_id) AS followed_by_me
+        FROM users u WHERE u.user_id<>? AND (lower(u.full_name) LIKE ? OR lower(u.major) LIKE ? OR lower(u.faculty) LIKE ?)
+        ORDER BY u.full_name LIMIT 10`, me.user_id, me.user_id, pattern, pattern, pattern),
+      q(`SELECT p.post_id,p.user_id,p.content,p.created_at,p.updated_at,u.full_name,u.major,
+        (p.image_data <> '') AS has_image,p.image_alt,
+        (SELECT COUNT(*) FROM likes l WHERE l.post_id=p.post_id) AS like_count,
+        (SELECT COUNT(*) FROM comments c WHERE c.post_id=p.post_id) AS comment_count
+        FROM posts p JOIN users u ON u.user_id=p.user_id
+        WHERE lower(p.content) LIKE ? OR lower(p.image_alt) LIKE ? OR lower(u.full_name) LIKE ?
+        ORDER BY p.created_at DESC LIMIT 10`, pattern, pattern, pattern),
+      q(`SELECT e.*,u.full_name AS host_name FROM events e JOIN users u ON u.user_id=e.user_id
+        WHERE e.starts_at>=? AND (lower(e.title) LIKE ? OR lower(e.description) LIKE ? OR lower(e.location) LIKE ? OR lower(u.full_name) LIKE ?)
+        ORDER BY e.starts_at LIMIT 10`, new Date().toISOString(), pattern, pattern, pattern, pattern),
+    ]);
+    return json(res, 200, {
+      students: students.map(user => ({ ...user, user_id: Number(user.user_id), follower_count: Number(user.follower_count) })),
+      posts: await Promise.all(postRows.map(post => postShape(post, me.user_id))),
+      events: await Promise.all(eventRows.map(item => eventShape(item, me.user_id))),
+    });
+  }
+
   if (method === 'POST' && route === 'translate') {
     const b = await body(req);
     const postId = Number(b.post_id);
@@ -472,10 +527,61 @@ async function api(req, res, url) {
     return json(res, 200, { users: Number(users.count), posts: Number(posts.count), events: Number(events.count), open_reports: Number(reports.count) });
   }
 
+  if (method === 'POST' && route === 'admin/users') {
+    requireAdmin(me);
+    const b = await body(req);
+    const name = text(b.full_name, 'Name', 100);
+    const email = text(b.email, 'Email', 150).toLowerCase();
+    const major = text(b.major, 'Major', 100);
+    const faculty = text(b.faculty, 'Faculty', 100, { optional: true });
+    const password = text(b.password, 'Password', 200);
+    const role = b.role;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(400, 'Enter a valid email address.');
+    if (password.length < 8) fail(400, 'Use a password with at least 8 characters.');
+    if (!['student', 'admin'].includes(role)) fail(400, 'Choose a valid member role.');
+    if (await one('SELECT user_id FROM users WHERE email=?', email)) fail(409, 'That email is already registered.');
+    const [accountCount, maxUsers] = await Promise.all([one('SELECT COUNT(*) AS count FROM users'), currentMaxUsers()]);
+    if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, faculty, '', role, new Date().toISOString());
+    return json(res, 201, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', Number(inserted.user_id))) });
+  }
+
+  const adminUserMatch = route.match(/^admin\/users\/(\d+)$/);
+  if (adminUserMatch && method === 'PUT') {
+    requireAdmin(me);
+    const userId = Number(adminUserMatch[1]);
+    const target = await one('SELECT user_id,role FROM users WHERE user_id=?', userId);
+    if (!target) fail(404, 'Member not found.');
+    const b = await body(req);
+    if (!['student', 'admin'].includes(b.role)) fail(400, 'Choose a valid member role.');
+    if (target.role === 'admin' && b.role === 'student') {
+      const count = await one("SELECT COUNT(*) AS count FROM users WHERE role='admin'");
+      if (Number(count.count) <= 1) fail(409, 'At least one administrator must remain.');
+    }
+    await run('UPDATE users SET role=? WHERE user_id=?', b.role, userId);
+    return json(res, 200, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', userId)) });
+  }
+
+  if (adminUserMatch && method === 'DELETE') {
+    requireAdmin(me);
+    const userId = Number(adminUserMatch[1]);
+    if (userId === Number(me.user_id)) fail(400, 'You cannot remove your own account from the admin panel.');
+    const target = await one('SELECT user_id,role FROM users WHERE user_id=?', userId);
+    if (!target) fail(404, 'Member not found.');
+    if (target.role === 'admin') {
+      const count = await one("SELECT COUNT(*) AS count FROM users WHERE role='admin'");
+      if (Number(count.count) <= 1) fail(409, 'At least one administrator must remain.');
+    }
+    await run('DELETE FROM users WHERE user_id=?', userId);
+    return json(res, 200, { ok: true });
+  }
+
   if (method === 'GET' && route === 'admin/users') {
     requireAdmin(me);
     const search = '%' + String(url.searchParams.get('q') || '').trim().slice(0, 100) + '%';
-    const users = await q('SELECT user_id,full_name,email,major,faculty,role,created_at FROM users WHERE full_name LIKE ? OR email LIKE ? OR major LIKE ? ORDER BY full_name LIMIT 100', search, search, search);
+    const users = await q('SELECT user_id,full_name,email,major,faculty,role,created_at FROM users WHERE full_name LIKE ? OR email LIKE ? OR major LIKE ? OR faculty LIKE ? ORDER BY full_name LIMIT 100', search, search, search, search);
     return json(res, 200, { users: users.map(user => ({ ...user, user_id: Number(user.user_id) })) });
   }
 

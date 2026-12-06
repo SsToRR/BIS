@@ -17,6 +17,7 @@ let dbFile;
 let handleApi;
 let originalDbFile;
 let originalDatabaseUrl;
+let originalAdminEmails;
 let ownerId;
 let memberId;
 
@@ -88,8 +89,10 @@ before(async () => {
   finally { db.close(); }
   originalDbFile = process.env.DB_FILE;
   originalDatabaseUrl = process.env.DATABASE_URL;
+  originalAdminEmails = process.env.ADMIN_EMAILS;
   process.env.DB_FILE = dbFile;
   process.env.DATABASE_URL = '';
+  process.env.ADMIN_EMAILS = 'casey@week14.test';
   handleApi = require('../server').handleApi;
   resetDatabase();
   await request('health', { actor: 'none' });
@@ -105,6 +108,8 @@ after(async () => {
   else process.env.DB_FILE = originalDbFile;
   if (originalDatabaseUrl === undefined) delete process.env.DATABASE_URL;
   else process.env.DATABASE_URL = originalDatabaseUrl;
+  if (originalAdminEmails === undefined) delete process.env.ADMIN_EMAILS;
+  else process.env.ADMIN_EMAILS = originalAdminEmails;
 });
 
 test('post photos persist and are served as image bytes', async () => {

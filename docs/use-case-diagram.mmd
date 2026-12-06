@@ -20,6 +20,9 @@ flowchart LR
     uc12(["See campus overview and search members"])
     uc13(["Resolve reports, remove posts and events"])
     uc14(["Change the account limit"])
+    uc15(["Search posts and events"])
+    uc16(["Create members and manage roles"])
+    uc17(["Remove member accounts"])
   end
 
   guest --- uc1
@@ -34,8 +37,11 @@ flowchart LR
   student --- uc9
   student --- uc10
   student --- uc11
+  student --- uc15
   uc9 --- translator
   uc11 -. "goes to the report queue" .-> uc13
   uc12 --- admin
   uc13 --- admin
   uc14 --- admin
+  uc16 --- admin
+  uc17 --- admin
