@@ -12,7 +12,7 @@ Use the parts in this order. Each section describes the feature assigned to that
 
 ## Aidaruly Ali — Admin access and member management
 
-“In this classroom build, every account receives administrator access. Any signed-in account can open the Admin panel, create or remove members, search the member directory, resolve reports, and set the campus account limit. The server still checks the account role on every admin request, and the startup migration promotes all existing accounts.”
+“The first five accounts have administrator access. Later accounts receive the student role and cannot open admin routes. The server enforces that role check on every admin request, and the startup migration restores the first-five policy.”
 
 ## Khurshitova Nazgul — Accessibility and phone layout
 

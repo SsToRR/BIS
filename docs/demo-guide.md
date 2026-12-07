@@ -8,7 +8,7 @@ Start the local app with `node server.js`, open `http://127.0.0.1:3000`, and use
 4. **1:45–2:20 — Accessibility and phone.** Increase text size, enable contrast, and turn on reduced motion. Resize to a phone and use the navigation bar to open Events and Study together.
 5. **2:20–2:55 — Translate a post.** Open Translate, choose the post's source and target languages, read the disclosure, then translate. The target starts with the current interface language.
 6. **2:55–3:35 — Search.** Search for a student, a phrase from a post, and an event or study-session title to show the three result groups.
-7. **3:35–4:30 — Admin member management.** Sign in with two accounts and show that both can open the Admin panel. Create a member, search the list, and remove the member. Every account has administrator access in this build.
+7. **3:35–4:30 — Admin member management.** Sign in with one of the first five accounts and show the Admin panel. Create or find a sixth account, confirm it has the student role and cannot open admin routes, then search for it in the member list.
 8. **4:30–5:00 — Capacity and implementation.** Change the registration limit to a value at or above the current account count. Point out the protected routes and role column in `server.js` and the schemas.
 
-The seed script gives Casey Morgan, Jordan, Taylor, Riley, and Alex administrator access. The six speaking parts are in `docs/team-speaking-script.md`.
+On a fresh database, the seed script's five fictional accounts are the first five accounts and have administrator access. The six speaking parts are in `docs/team-speaking-script.md`.

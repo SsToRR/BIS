@@ -161,7 +161,7 @@ after(async () => {
   if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
 });
 
-test('AC-01 registration creates an administrator account', async () => {
+test('AC-01 registration in the first five account slots creates an administrator account', async () => {
   const response = await request('auth/register', { method: 'POST', token: null, body: { full_name: 'Avery Student', email: 'avery@example.test', major: 'Design', password: passphrase } });
   const data = await response.json();
   assert.equal(response.status, 201);

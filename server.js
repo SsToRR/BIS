@@ -61,8 +61,7 @@ async function rawRun(statement, ...args) {
 }
 
 async function initializeUserRoles() {
-  await rawRun("UPDATE users SET role='admin' WHERE role<>'admin'");
-  await rawRun('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)', 'roles_initialized', '1');
+  await rawRun("UPDATE users SET role=CASE WHEN user_id IN (SELECT user_id FROM users ORDER BY user_id LIMIT 5) THEN 'admin' ELSE 'student' END");
 }
 
 function migrateSqlitePosts(schema) {
@@ -128,7 +127,7 @@ async function ensureSchema() {
                 ADD CONSTRAINT posts_content_or_photo CHECK(length(content) <= 2000 AND (content <> '' OR image_data <> ''));
             END IF;
           END $$`, []);
-        await sql.query("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'admin'", []);
+        await sql.query("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'student'", []);
         await sql.query(toPostgresSql('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)'), ['max_users', String(MAX_USERS)]);
       } else {
         db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;');
@@ -389,8 +388,8 @@ async function api(req, res, url) {
     if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
     const salt = crypto.randomBytes(16).toString('hex');
     const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-    const role = 'admin';
-    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, text(b.faculty, 'Faculty', 100, { optional: true }), '', role, new Date().toISOString());
+    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, text(b.faculty, 'Faculty', 100, { optional: true }), '', 'student', new Date().toISOString());
+    await initializeUserRoles();
     const userId = Number(inserted.user_id);
     await createSession(userId, res);
     return json(res, 201, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', userId)) });
@@ -534,7 +533,8 @@ async function api(req, res, url) {
     if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
     const salt = crypto.randomBytes(16).toString('hex');
     const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, faculty, '', 'admin', new Date().toISOString());
+    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, faculty, '', 'student', new Date().toISOString());
+    await initializeUserRoles();
     return json(res, 201, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', Number(inserted.user_id))) });
   }
 
@@ -545,8 +545,10 @@ async function api(req, res, url) {
     const target = await one('SELECT user_id,role FROM users WHERE user_id=?', userId);
     if (!target) fail(404, 'Member not found.');
     const b = await body(req);
-    if (b.role !== undefined && b.role !== 'admin') fail(400, 'All accounts have administrator access.');
-    await run("UPDATE users SET role='admin' WHERE user_id=?", userId);
+    const firstFive = await q('SELECT user_id FROM users ORDER BY user_id LIMIT 5');
+    const role = firstFive.some(user => Number(user.user_id) === userId) ? 'admin' : 'student';
+    if (b.role !== undefined && b.role !== role) fail(400, 'Administrator access is limited to the first five accounts.');
+    await run('UPDATE users SET role=? WHERE user_id=?', role, userId);
     return json(res, 200, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', userId)) });
   }
 
@@ -561,6 +563,7 @@ async function api(req, res, url) {
       if (Number(count.count) <= 1) fail(409, 'At least one administrator must remain.');
     }
     await run('DELETE FROM users WHERE user_id=?', userId);
+    await initializeUserRoles();
     return json(res, 200, { ok: true });
   }
 

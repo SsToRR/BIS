@@ -6,8 +6,8 @@
 | Notifications | Implemented | Persistent like/comment/follow/RSVP notifications, unread count, read actions, and notifications page |
 | Theme | Implemented | Saved light/dark theme preference in `app.js` and dark theme tokens in `styles.css` |
 | Admin profile and five panel areas | Implemented | Admin identity link, overview, account capacity, member directory, report moderation, and event/session moderation |
-| Administrator access | Implemented | Startup promotes every existing account; registration, admin-created accounts, and seed accounts are admins |
-| Admin member management | Implemented | Admin API and panel create, list/search, and delete members; role demotion is disabled |
+| Administrator access | Implemented | The five earliest accounts by ID are admins; registration, admin-created accounts, deletion, and startup preserve the first-five policy |
+| Admin member management | Implemented | Admin API and panel create, list/search, and delete members; the first-five role policy is enforced by the server |
 | Search across three data types | Implemented | Authenticated search API returns students, posts, and upcoming events/study sessions |
 | Week 14 API checks | Verified | Four passing checks in `tests/week14.test.js`; see `docs/week-14-test-report.md` |
 | Campus events, unique attendance, and FIFO waitlists | Implemented | `events` and `event_rsvps` in both schemas; event APIs and event page in `server.js` and `app.js` |
