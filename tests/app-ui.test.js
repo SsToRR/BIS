@@ -7,7 +7,7 @@ const path = require('node:path');
 const appSource = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 const init = appSource.lastIndexOf('\ninit();');
 assert.ok(init > 0, 'App initialization should follow the renderers');
-const ui = { addEventListener() {} };
+const ui = { addEventListener() {}, querySelector: () => null };
 const context = {
   document: {
     querySelector: () => ui,
