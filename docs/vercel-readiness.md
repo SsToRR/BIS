@@ -2,7 +2,7 @@
 
 The app is deployed from the `main` branch of `SsToRR/BIS` at [bis-ashy-phi.vercel.app](https://bis-ashy-phi.vercel.app/). It uses the Vercel Node Function adapter and Neon Postgres. Production is publicly accessible; Preview deployments remain protected by Vercel Authentication.
 
-The event, capacity, photo, notification, and report features add tables or columns through the existing Postgres schema initializer. Admin routes require the `admin` role; new accounts are students unless their email is in `ADMIN_EMAILS`. The first role migration demotes other existing accounts and promotes the configured admin emails. Configure `ADMIN_EMAILS` before that migration runs; later role assignments are managed in the Admin panel. Post translation requests go through the authenticated API to MyMemory; the interface discloses when post text will be sent. Production deployment status was not checked during this synchronization.
+The event, capacity, photo, notification, and report features add tables or columns through the existing Postgres schema initializer. Admin routes require the `admin` role. This classroom build promotes every existing account during initialization and assigns the admin role to new registrations, admin-created accounts, and seeded accounts. Role demotion is disabled. Post translation requests go through the authenticated API to MyMemory; the interface discloses when post text will be sent. Production deployment status was not checked during this synchronization.
 
 ## Database
 

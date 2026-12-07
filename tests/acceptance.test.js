@@ -28,7 +28,7 @@ function connect() {
 
 function addUser(db, { name, email, major = 'Information Systems', faculty = 'School of Business', bio = 'Test profile.' }) {
   const result = db.prepare(`INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at)
-    VALUES(?,?,?,?,?,?,?,?)`).run(name, email, `${fixtureSalt}:${fixtureHash}`, major, faculty, bio, 'student', new Date().toISOString());
+    VALUES(?,?,?,?,?,?,?,?)`).run(name, email, `${fixtureSalt}:${fixtureHash}`, major, faculty, bio, 'admin', new Date().toISOString());
   return Number(result.lastInsertRowid);
 }
 
@@ -161,11 +161,11 @@ after(async () => {
   if (tempDir) fs.rmSync(tempDir, { recursive: true, force: true });
 });
 
-test('AC-01 registration creates a student account by default', async () => {
+test('AC-01 registration creates an administrator account', async () => {
   const response = await request('auth/register', { method: 'POST', token: null, body: { full_name: 'Avery Student', email: 'avery@example.test', major: 'Design', password: passphrase } });
   const data = await response.json();
   assert.equal(response.status, 201);
-  assert.equal(data.user.role, 'student');
+  assert.equal(data.user.role, 'admin');
   assert.ok(one('SELECT user_id FROM users WHERE email=?', 'avery@example.test'));
 });
 

@@ -15,9 +15,6 @@ const positiveSetting = (value, fallback, max) => {
 };
 const SESSION_DAYS = positiveSetting(process.env.SESSION_DAYS, 30, 365);
 const MAX_USERS = positiveSetting(process.env.MAX_USERS, 500, 1000000);
-const defaultAdminEmails = 'm_ibrayev@kbtu.kz,nu_salamat@kbtu.kz';
-const adminEmailSetting = String(process.env.ADMIN_EMAILS || '').trim() || defaultAdminEmails;
-const ADMIN_EMAILS = new Set(adminEmailSetting.split(',').map(email => email.trim().toLowerCase()).filter(Boolean));
 const MAX_BODY_LENGTH = 20_000;
 const MAX_POST_IMAGE_BYTES = 1_400_000;
 const MAX_POST_BODY_LENGTH = 2_000_000;
@@ -64,13 +61,8 @@ async function rawRun(statement, ...args) {
 }
 
 async function initializeUserRoles() {
-  const initialized = await rawOne('SELECT setting_value FROM app_settings WHERE setting_key=?', 'roles_initialized');
-  if (!initialized) {
-    await rawRun("UPDATE users SET role='student' WHERE role<>'student'");
-    for (const email of ADMIN_EMAILS) await rawRun("UPDATE users SET role='admin' WHERE lower(email)=?", email);
-    await rawRun('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)', 'roles_initialized', '1');
-  }
-  for (const email of ADMIN_EMAILS) await rawRun("UPDATE users SET role='admin' WHERE lower(email)=?", email);
+  await rawRun("UPDATE users SET role='admin' WHERE role<>'admin'");
+  await rawRun('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)', 'roles_initialized', '1');
 }
 
 function migrateSqlitePosts(schema) {
@@ -136,7 +128,7 @@ async function ensureSchema() {
                 ADD CONSTRAINT posts_content_or_photo CHECK(length(content) <= 2000 AND (content <> '' OR image_data <> ''));
             END IF;
           END $$`, []);
-        await sql.query("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'student'", []);
+        await sql.query("ALTER TABLE users ALTER COLUMN role SET DEFAULT 'admin'", []);
         await sql.query(toPostgresSql('INSERT OR IGNORE INTO app_settings(setting_key,setting_value) VALUES(?,?)'), ['max_users', String(MAX_USERS)]);
       } else {
         db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;');
@@ -397,7 +389,7 @@ async function api(req, res, url) {
     if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
     const salt = crypto.randomBytes(16).toString('hex');
     const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-    const role = ADMIN_EMAILS.has(email) ? 'admin' : 'student';
+    const role = 'admin';
     const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, text(b.faculty, 'Faculty', 100, { optional: true }), '', role, new Date().toISOString());
     const userId = Number(inserted.user_id);
     await createSession(userId, res);
@@ -535,16 +527,14 @@ async function api(req, res, url) {
     const major = text(b.major, 'Major', 100);
     const faculty = text(b.faculty, 'Faculty', 100, { optional: true });
     const password = text(b.password, 'Password', 200);
-    const role = b.role;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(400, 'Enter a valid email address.');
     if (password.length < 8) fail(400, 'Use a password with at least 8 characters.');
-    if (!['student', 'admin'].includes(role)) fail(400, 'Choose a valid member role.');
     if (await one('SELECT user_id FROM users WHERE email=?', email)) fail(409, 'That email is already registered.');
     const [accountCount, maxUsers] = await Promise.all([one('SELECT COUNT(*) AS count FROM users'), currentMaxUsers()]);
     if (Number(accountCount.count) >= maxUsers) fail(409, `This campus has reached its ${maxUsers}-student account limit.`);
     const salt = crypto.randomBytes(16).toString('hex');
     const hash = crypto.scryptSync(password, salt, 64).toString('hex');
-    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, faculty, '', role, new Date().toISOString());
+    const inserted = await one('INSERT INTO users(full_name,email,password_hash,major,faculty,bio,role,created_at) VALUES(?,?,?,?,?,?,?,?) RETURNING user_id', name, email, `${salt}:${hash}`, major, faculty, '', 'admin', new Date().toISOString());
     return json(res, 201, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', Number(inserted.user_id))) });
   }
 
@@ -555,12 +545,8 @@ async function api(req, res, url) {
     const target = await one('SELECT user_id,role FROM users WHERE user_id=?', userId);
     if (!target) fail(404, 'Member not found.');
     const b = await body(req);
-    if (!['student', 'admin'].includes(b.role)) fail(400, 'Choose a valid member role.');
-    if (target.role === 'admin' && b.role === 'student') {
-      const count = await one("SELECT COUNT(*) AS count FROM users WHERE role='admin'");
-      if (Number(count.count) <= 1) fail(409, 'At least one administrator must remain.');
-    }
-    await run('UPDATE users SET role=? WHERE user_id=?', b.role, userId);
+    if (b.role !== undefined && b.role !== 'admin') fail(400, 'All accounts have administrator access.');
+    await run("UPDATE users SET role='admin' WHERE user_id=?", userId);
     return json(res, 200, { user: safeUser(await one('SELECT * FROM users WHERE user_id=?', userId)) });
   }
 

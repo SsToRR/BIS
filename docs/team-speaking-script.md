@@ -12,7 +12,7 @@ Use the parts in this order. Each section describes the feature assigned to that
 
 ## Aidaruly Ali — Admin access and member management
 
-“I separated student and administrator access. New accounts are students by default, while the configured admin accounts can use the protected Admin panel. Admins can create members, search the member directory, change roles, remove accounts, and set the campus account limit. The server checks the role on every admin request.”
+“In this classroom build, every account receives administrator access. Any signed-in account can open the Admin panel, create or remove members, search the member directory, resolve reports, and set the campus account limit. The server still checks the account role on every admin request, and the startup migration promotes all existing accounts.”
 
 ## Khurshitova Nazgul — Accessibility and phone layout
 

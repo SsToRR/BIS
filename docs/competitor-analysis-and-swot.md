@@ -22,4 +22,4 @@ We compared Campus with the three tools students of our university already use f
 
 ## Decision that follows
 
-We do not try to replace messengers. We keep the scope small: one campus, a feed, search, events and study sessions. The app separates student and admin roles and searches across students, posts, and events; future work can add domain-restricted registration and advanced filters.
+We do not try to replace messengers. We keep the scope small: one campus, a feed, search, events and study sessions. The current classroom build gives every account administrator access, so it does not provide student/admin separation; it searches across students, posts, and events. Future work should restore restricted admin roles and add domain-restricted registration and advanced filters.

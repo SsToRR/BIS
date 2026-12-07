@@ -17,7 +17,6 @@ let dbFile;
 let handleApi;
 let originalDbFile;
 let originalDatabaseUrl;
-let originalAdminEmails;
 let ownerId;
 let memberId;
 
@@ -39,7 +38,7 @@ function resetDatabase() {
   try {
     db.exec('PRAGMA foreign_keys = ON; DELETE FROM users; DELETE FROM sqlite_sequence;');
     ownerId = addUser(db, 'Casey Morgan', 'casey@week14.test', 'admin');
-    memberId = addUser(db, 'Jordan Lee', 'jordan@week14.test', 'student');
+    memberId = addUser(db, 'Jordan Lee', 'jordan@week14.test', 'admin');
     addSession(db, ownerId, ownerToken);
     addSession(db, memberId, memberToken);
   } finally { db.close(); }
@@ -89,10 +88,8 @@ before(async () => {
   finally { db.close(); }
   originalDbFile = process.env.DB_FILE;
   originalDatabaseUrl = process.env.DATABASE_URL;
-  originalAdminEmails = process.env.ADMIN_EMAILS;
   process.env.DB_FILE = dbFile;
   process.env.DATABASE_URL = '';
-  process.env.ADMIN_EMAILS = 'casey@week14.test';
   handleApi = require('../server').handleApi;
   resetDatabase();
   await request('health', { actor: 'none' });
@@ -108,8 +105,6 @@ after(async () => {
   else process.env.DB_FILE = originalDbFile;
   if (originalDatabaseUrl === undefined) delete process.env.DATABASE_URL;
   else process.env.DATABASE_URL = originalDatabaseUrl;
-  if (originalAdminEmails === undefined) delete process.env.ADMIN_EMAILS;
-  else process.env.ADMIN_EMAILS = originalAdminEmails;
 });
 
 test('post photos persist and are served as image bytes', async () => {
@@ -162,7 +157,7 @@ test('admin panel reports, member search, overview, and capacity endpoints work'
   const postId = insertPost(ownerId, 'A post that needs a review.');
   const reportResponse = await request(`posts/${postId}/report`, { method: 'POST', actor: 'member', body: { reason: 'Needs review' } });
   assert.equal(reportResponse.status, 201);
-  assert.equal((await request('admin/reports', { actor: 'member' })).status, 403);
+  assert.equal((await request('admin/reports', { actor: 'member' })).status, 200);
   const overview = await (await request('admin/overview')).json();
   assert.deepEqual(overview, { users: 2, posts: 1, events: 0, open_reports: 1 });
   const reports = await (await request('admin/reports')).json();
